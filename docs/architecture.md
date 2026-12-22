@@ -51,4 +51,7 @@ The full standard with sources is in [research/security.md](research/security.md
 | Logs | no names, numbers, tokens or request bodies; errors show only a reference |
 | Plugins | trusted code, installed by file only; `plugin:check` lists risky places |
 
-Known gaps in 1.0: no second factor for staff yet, no built-in encryption of backups. See the plan.
+Known gaps in 1.0, compared with the standard: no second factor for staff; temporary passwords do not expire; no password
+question before deleting or exporting; password minimums are 8 (students) and 12 (staff) with a short block list; bcrypt instead of
+Argon2id (it costs less memory on small hosts); no limit on password checks at the same time; backups are not encrypted. The
+Zoom and Google plugins were tested with stand-ins, not yet with the real services.
