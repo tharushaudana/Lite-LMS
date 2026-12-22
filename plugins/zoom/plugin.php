@@ -31,7 +31,7 @@ return [
     ],
     'nav' => [['key' => 'zoom', 'label' => 'zoom.nav', 'path' => '/zoom', 'icon' => 'video', 'role' => 'organiser', 'order' => 30, 'mobile' => true]],
     'hooks' => [
-        'upcoming' => [Z\Hooks::class, 'upcoming'], 'feed' => [Z\Hooks::class, 'feed'], 'staff.todo' => [Z\Hooks::class, 'todo'], 'csp' => [Z\Zoom::class, 'csp'],
+        'upcoming' => [Z\Hooks::class, 'upcoming'], 'feed' => [Z\Hooks::class, 'feed'], 'csp' => [Z\Zoom::class, 'csp'],
         'access.changed' => [Z\Hooks::class, 'accessChanged'], 'user.updated' => [Z\Hooks::class, 'userUpdated'], 'user.deleting' => [Z\Hooks::class, 'userDeleting'],
         'attendance.table' => [Z\Hooks::class, 'attendanceTable'], 'course.deleting' => [Z\Hooks::class, 'courseDeleting'],
         'slot:layout.top' => [Z\Hooks::class, 'bar'], 'slot:course.side' => [Z\Hooks::class, 'courseSide'], 'slot:student.panel' => [Z\Hooks::class, 'studentPanel'],

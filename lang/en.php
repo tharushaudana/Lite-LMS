@@ -7,7 +7,7 @@ return [
     'time.in_min' => 'in {n} min', 'time.in_hour' => 'in {h} h {m} min',
     'home.hello' => 'Hi, {name}', 'home.no_class' => 'No class is planned right now. It appears here as soon as your organiser adds one.',
     'home.no_course' => 'You have no courses yet. Your organiser gives you access.',
-    'home.later' => 'After that', 'home.courses' => 'Your courses', 'home.new' => 'Latest', 'home.todo' => 'Waiting for you',
+    'home.later' => 'After that', 'home.courses' => 'Your courses', 'home.new' => 'Latest',
     'next.title' => 'Next class', 'next.live' => 'Live now', 'next.join' => 'Join class', 'next.join_opens' => 'The Join button appears here before the class starts.',
     'next.manage' => 'Manage class',
     'course.new' => 'New course', 'course.edit' => 'Edit course', 'course.code' => 'Course code', 'course.code_hint' => 'Short and unique, for example MATH-10.',

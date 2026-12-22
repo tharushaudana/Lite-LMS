@@ -28,15 +28,6 @@ final class Hooks
             WHERE r.published_at > 0 AND k.course_id IN (" . DB::marks($courseIds) . ') ORDER BY r.published_at DESC LIMIT 5', $courseIds)];
     }
 
-    public static function todo(array $list): array
-    {
-        foreach (App::db()->all('SELECT k.id, k.title, c.code FROM zoom_rec r JOIN zoom_class k ON k.id = r.class_id JOIN courses c ON c.id = k.course_id
-                WHERE r.published_at = 0 AND r.created_at > ? GROUP BY k.id ORDER BY r.started_at DESC LIMIT 5', [time() - 7 * 86400]) as $k) {
-            $list[] = ['icon' => 'play', 'text' => t('zoom.todo_publish', ['title' => $k['title'], 'course' => $k['code']]), 'url' => url("/zoom/{$k['id']}", ['tab' => 'recordings'])];
-        }
-        return $list;
-    }
-
     /** For the spreadsheet and other plugins: who was present in which class. */
     public static function attendanceTable(array $t, int $courseId): array
     {

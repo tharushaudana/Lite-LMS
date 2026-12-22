@@ -79,7 +79,7 @@ $p = call('GET', '/students/requests');
 check('list', $p->status === 200 && str_contains($p->body, 'Nimal Test') && str_contains($p->body, '077'), $p->status);
 check('few queries on the list', $GLOBALS['t_queries'] <= 10, $GLOBALS['t_queries']);
 check('badge', preg_match('/class="count">1</', $p->body) === 1);
-check('home shows work', str_contains(call('GET', '/')->body, '1 registration waiting'));
+check('waiting requests are counted in the menu', preg_match('~<span class="count">1<~', call('GET', '/')->body) === 1);
 $p = call('POST', "/students/requests/{$q['id']}", ['do' => 'create']);
 $u = Users::byPhone('+94771234567');
 check('account made', $u !== null && $u['name'] === 'Nimal Test' && $u['student_id'] !== null && $u['must_change_password'] === 1);

@@ -54,7 +54,6 @@ return [
 |---|---|---|---|
 | `upcoming` | filter | list, user, course ids | Classes for the home and course page. Add `['at','until','live' => bool,'title','course_id','code','url' => '' or full path (join button),'manage_url' => '' or path, 'opens' => time when url will appear]` |
 | `feed` | filter | list, user, course ids | "Latest" on home: `['icon','at','title','course_id','path']` |
-| `staff.todo` | filter | list | Work waiting for organisers: `['icon','text','url']` |
 | `nav.counts` | filter | array | Badges: `$c['students'] += 2`, tabs: `$c['tab.<key>']` |
 | `attendance.table` | filter | `['classes' => [], 'marks' => []]`, course id | Attendance for exports: classes = list of `['id','at','title']`, marks = `[user id][class id] => 'present', 'late', 'partial', 'absent' or 'none' (was not in the course yet)` |
 | `csp` | filter | array | Add sources: `$c['frame-src'][] = 'https://player.example.com'`. Never add to `script-src` |

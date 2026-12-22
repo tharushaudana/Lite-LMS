@@ -14,7 +14,6 @@ return [
     'tabs' => [['key' => 'requests', 'label' => 'registration.tab', 'path' => '/students/requests', 'order' => 10]],
     'hooks' => [
         'nav.counts' => [P\Hooks::class, 'counts'],
-        'staff.todo' => [P\Hooks::class, 'todo'],
         'user.deleting' => [P\Hooks::class, 'userDeleting'],
         'moodle.wipe' => [P\Hooks::class, 'wipe'],
         'slot:login.bottom' => [P\Hooks::class, 'loginLink'],

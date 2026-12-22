@@ -42,7 +42,7 @@ return [
     'rec_help' => 'Students see a recording only after you publish it, and only while they have access to the course. They cannot download it.',
     'rec_waiting' => 'No recording yet. If the class was recorded to the Zoom cloud, it appears here by itself, usually within 2 hours.', 'rec_find' => 'Look for recordings now', 'rec_found' => 'The recording is here.', 'rec_none' => 'Zoom has no finished recording of this class yet.',
     'rec_empty' => 'No recordings yet. They appear here after a class was recorded.', 'rec_not_ready' => 'This recording is not available yet.', 'player_hint' => 'Use the full screen button in the player for a bigger picture.',
-    'player_practice' => 'Practice mode: the recording plays here when the site is connected to Zoom.', 'todo_publish' => 'Recording to check and publish: {title}, {course}',
+    'player_practice' => 'Practice mode: the recording plays here when the site is connected to Zoom.',
     'download' => 'Download', 'files_none' => 'Zoom has no files for this recording. It may have been deleted there.', 'files_help' => 'Only administrators can download. The file comes straight from Zoom, and each link works for a short time.', 'file_gone' => 'That file is no longer in Zoom.',
     'file_mp4' => 'Video', 'file_m4a' => 'Sound only', 'file_chat' => 'Chat', 'file_transcript' => 'Transcript',
 

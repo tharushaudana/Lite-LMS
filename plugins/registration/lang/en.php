@@ -19,7 +19,6 @@ return [
     'login_ask' => 'New here?', 'login_link' => 'Register for a class',
     'tab' => 'Requests', 'waiting' => 'Waiting', 'handled' => 'Handled', 'person' => 'Name', 'whatsapp' => 'WhatsApp', 'sent' => 'Sent', 'actions' => 'Actions', 'copy_link' => 'Copy link',
     'none' => 'No one is waiting. New registrations from the form appear here.', 'none_handled' => 'Nothing here yet.',
-    'todo' => '{n} registrations waiting', 'todo_one' => '1 registration waiting',
     'rejected' => 'Rejected', 'has_account' => 'Has an account', 'sent_again' => 'Sent the form again for {courses}', 'open_student' => 'Open student',
     'reject' => 'Reject', 'reopen' => 'Back to waiting', 'reason' => 'Reason (optional, only for the log)', 'ask_reject' => 'Reject the request from {name}?',
     'ask_delete' => 'Delete the request from {name}? A student account that was already made stays.',

@@ -23,7 +23,7 @@ final class Home
         usort($classes, static fn($a, $b) => [$b['live'], $a['at']] <=> [$a['live'], $b['at']]);
         return View::page('home', [
             'u' => $u, 'courses' => $courses, 'next' => $classes[0] ?? null, 'later' => array_slice($classes, 1, 5),
-            'feed' => self::feed($u, $open), 'todo' => Auth::isStaff() ? App::filter('staff.todo', []) : [],
+            'feed' => self::feed($u, $open),
         ], ['title' => t('nav.home'), 'nav' => 'home']);
     }
 

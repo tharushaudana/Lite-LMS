@@ -15,14 +15,6 @@ final class Hooks
         return $c;
     }
 
-    public static function todo(array $list): array
-    {
-        if ($n = Requests::waiting()) {
-            $list[] = ['icon' => 'people', 'text' => t($n === 1 ? 'registration.todo_one' : 'registration.todo', ['n' => $n]), 'url' => url('/students/requests')];
-        }
-        return $list;
-    }
-
     /** The number may register again after the account is gone. */
     public static function userDeleting(array $u): void
     {
