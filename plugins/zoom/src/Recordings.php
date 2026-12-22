@@ -64,6 +64,15 @@ final class Recordings
         return $rec['share_url'] . ($rec['passcode'] !== '' ? (str_contains($rec['share_url'], '?') ? '&' : '?') . 'pwd=' . rawurlencode($rec['passcode']) : '');
     }
 
+    /**
+     * Zoom sends phones and Android tablets another player: the video at the very top (16:9), no header, title and chat below it.
+     * It decides by the browser's name, not by the width of the window, so we do the same.
+     */
+    public static function phonePlayer(string $agent): bool
+    {
+        return preg_match('/Android|iPhone|iPod|Mobile/i', $agent) === 1;
+    }
+
     public static function length(int $seconds): string
     {
         return Classes::length(max(1, (int)round($seconds / 60)));

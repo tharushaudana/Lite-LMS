@@ -14,6 +14,8 @@
   lines with a small picture, lists of students, attendance, classes and logs are short cards, the bar of a running class is one line.
 - Long course, topic and announcement texts show their first paragraph; the rest opens with one tap (`split_lead()`).
 - `course.side` is now drawn before the topics; what it prints should be one element with the classes `split-side split-first`.
+- Recordings on phones: Zoom's phone player has no header, so our strip covered the video. The box now shows exactly the video.
+  On computers the empty strip above the video is gone.
 - `htaccess.txt` in the site folder: own lines for the web server.
 - Behind a proxy such as Cloudflare, `http://` addresses now lead to `https://`.
 - New footer: about text, groups of links, small links and the languages, all from `footer` in the site config.

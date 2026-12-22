@@ -5,7 +5,9 @@
 .zoom-hint{flex:1 1 16rem;max-width:34rem}.zoom-n{font-size:1.5rem;line-height:1.2}.zoom-notes{white-space:pre-line}
 .zoom-pair{display:grid;gap:1.6rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
 .zoom-more.stack{padding-top:1.5rem}.zoom-more{border-top:1px solid var(--line);margin-top:var(--s6)}.zoom-more>details{border-bottom:1px solid var(--line);padding:.5rem 0}.zoom-more>details[open]{padding-bottom:1.5rem}
-.zoom-player{position:relative;aspect-ratio:16/10;background:#000;border-radius:var(--r);overflow:hidden}
-.zoom-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.zoom-strip{position:absolute;inset:0 0 auto;height:72px;background:#0f1419} /* covers "Copy link" and "Sign in" of Zoom's page */
-@media(max-width:46rem){.zoom-row{flex-wrap:wrap}.zoom-row>.item{flex:1 0 100%}.zoom-row>.row{flex:1 1 100%;padding:0 .5rem 1.1rem}.zoom-player{aspect-ratio:auto;height:78dvh}}
+.zoom-player{position:relative;aspect-ratio:16/10;background:#000;border-radius:var(--r);overflow:clip}
+/* The frame starts 72px higher than the box: Zoom's header ("Copy link", "Sign in") is cut off */
+.zoom-player iframe{position:absolute;inset:-72px 0 auto;width:100%;height:calc(100% + 72px);border:0}
+/* Phones: the box shows exactly the video. The frame is taller, so Zoom's title and chat stay below the edge and the video keeps 16:9 */
+.zoom-player.is-phone{aspect-ratio:16/9;height:auto;max-width:calc(80dvh*16/9);margin-inline:auto}.zoom-player.is-phone iframe{top:0;height:300%}
+@media(max-width:46rem){.zoom-row{flex-wrap:wrap}.zoom-row>.item{flex:1 0 100%}.zoom-row>.row{flex:1 1 100%;padding:0 .5rem 1.1rem}.zoom-player:not(.is-phone){aspect-ratio:auto;height:78dvh}.zoom-player.is-phone{margin-inline:-1rem;border-radius:0}}

@@ -326,6 +326,8 @@ foreach (['/zoom', "/zoom/$id", "/students/{$ann['id']}"] as $path) {
 // ---- recordings ----------------------------------------------------------------------------------------------------------
 $rec = $db->insert('zoom_rec', ['class_id' => $id, 'uuid' => 'run1', 'share_url' => 'https://zoom.us/rec/share/abc', 'passcode' => 'p&1', 'seconds' => 7000, 'started_at' => $start, 'created_at' => time(), 'updated_at' => time()]);
 as_user($ann);
+check('phones get the phone player', \LitePlugin\Zoom\Recordings::phonePlayer('Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) Mobile/15E148') && \LitePlugin\Zoom\Recordings::phonePlayer('Mozilla/5.0 (Linux; Android 14; SM-X710)')
+    && !\LitePlugin\Zoom\Recordings::phonePlayer('Mozilla/5.0 (Windows NT 10.0; Win64; x64)') && !\LitePlugin\Zoom\Recordings::phonePlayer('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'));
 check('draft is hidden from students', call('GET', "/zoom/watch/$rec")->status === 404 && !str_contains(call('GET', "/courses/{$c['id']}/recordings")->body, "/zoom/watch/$rec"));
 as_user($org);
 call('POST', "/zoom/$id", ['do' => 'publish', 'rec' => (string)$rec]);

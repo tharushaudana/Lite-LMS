@@ -145,6 +145,6 @@ final class Visitors
         if (!$staff && $r->method === 'GET' && !Courses::isPrefetch($r)) {
             App::after(static fn() => App::db()->run('UPDATE zoom_rec SET views = views + 1 WHERE id = ?', [$rec['id']]));
         }
-        return View::page('zoom::watch', ['c' => $c, 'rec' => $rec, 'src' => $src, 'staff' => $staff], ['title' => $rec['title'], 'nav' => 'courses'])->header('Cache-Control', 'no-store');
+        return View::page('zoom::watch', ['c' => $c, 'rec' => $rec, 'src' => $src, 'staff' => $staff, 'phone' => Recordings::phonePlayer((string)($r->server['HTTP_USER_AGENT'] ?? ''))], ['title' => $rec['title'], 'nav' => 'courses'])->header('Cache-Control', 'no-store');
     }
 }
