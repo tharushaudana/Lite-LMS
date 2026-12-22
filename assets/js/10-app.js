@@ -12,37 +12,47 @@ on("click", "[data-copy],[data-copy-text]", async (b) => {
   setTimeout(() => { b.innerHTML = old; }, 1600);
 });
 
-// Confirm dialogs: <form data-confirm="Question"> with optional data-word="DELETE" and data-note="Reason label".
-const ask = (form) => new Promise((done) => {
-  const d = document.createElement("dialog"), f = document.createElement("form"), { word, note } = form.dataset;
-  f.method = "dialog"; f.className = "stack";
-  const p = document.createElement("p"); p.textContent = form.dataset.confirm; f.append(p);
+// Confirm dialogs: data-confirm="Question" on a form or on its button. Optional: data-title, data-yes, data-note="Reason label",
+// data-word="DELETE" (must be typed) and data-pick='{"3":"MATH-10"}' (which course; asked only when there are several).
+const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
+const ask = (o) => new Promise((done) => {
+  const f = make("form", { method: "dialog", className: "stack" }), picks = Object.entries(JSON.parse(o.pick || "{}"));
+  const d = make("dialog", {}, f), h = make("h2", { id: "ask-title", textContent: o.title || o.yes });
+  d.setAttribute("aria-labelledby", h.id);
+  f.append(make("div", { className: "stack-s" }, h, make("p", { textContent: o.confirm })));
+  if (picks.length === 1) f.append(make("p", {}, make("span", { className: "tag", textContent: picks[0][1] })));
+  if (picks.length > 1) f.append(make("div", { className: "picks" }, ...picks.map(([value, name]) =>
+    make("label", { className: "check" }, make("input", { type: "radio", name: "course", value, required: true }), make("span", { textContent: name })))));
   let input;
-  if (word || note) {
-    const l = document.createElement("label"); l.className = "stack-s"; l.textContent = note || form.dataset.wordLabel || word;
-    input = document.createElement("input"); input.autocomplete = "off"; l.append(input); f.append(l);
-    if (word) { input.required = true; input.pattern = `\\s*${word}\\s*`; }
+  if (o.word || o.note) {
+    input = make("input", { autocomplete: "off", maxLength: 200 });
+    if (o.word) Object.assign(input, { required: true, pattern: `\\s*${o.word}\\s*`, title: o.wordLabel || o.word });
+    f.append(make("label", { className: "stack-s" }, make("b", { textContent: o.note || o.wordLabel || o.word }), input));
   }
-  const row = document.createElement("div"); row.className = "row";
-  const yes = document.createElement("button"), no = document.createElement("button");
-  yes.className = "btn" + (word ? " btn-danger" : ""); yes.value = "yes"; yes.textContent = form.dataset.yes || "OK";
-  no.className = "btn btn-quiet"; no.value = "no"; no.type = "button"; no.textContent = document.body.dataset.cancel;
-  no.onclick = () => d.close("no"); row.append(yes, no); f.append(row); d.append(f); document.body.append(d);
+  const no = make("button", { type: "button", className: "btn btn-quiet", textContent: document.body.dataset.cancel, onclick: () => d.close("no") });
+  const yes = make("button", { className: "btn" + (o.word ? " btn-danger" : ""), value: "yes", textContent: o.yes || "OK" });
+  f.append(make("div", { className: "row ask-end" }, no, yes));
+  d.onmousedown = (e) => { if (e.target === d) d.close("no"); };
   d.onclose = () => {
-    const ok = d.returnValue === "yes";
-    if (ok && input) { const h = document.createElement("input"); h.type = "hidden"; h.name = word ? "confirm_word" : "note"; h.value = input.value.trim(); form.append(h); }
-    d.remove(); done(ok);
+    const add = {};
+    if (picks.length) add.course = picks.length > 1 ? f.querySelector(":checked")?.value : picks[0][0];
+    if (input) add[o.word ? "confirm_word" : "note"] = input.value.trim();
+    d.remove(); done(d.returnValue === "yes" && add);
   };
-  d.showModal(); (input || yes).focus();
+  document.body.append(d); d.showModal(); (f.querySelector("[type=radio]") || input || yes).focus();
 });
 document.addEventListener("submit", async (e) => {
-  const form = e.target;
-  if (form.dataset.confirm && !form.dataset.sure) {
-    e.preventDefault(); const by = e.submitter;
-    if (await ask(form)) { form.dataset.sure = 1; form.requestSubmit(by); delete form.dataset.sure; }
+  const form = e.target, by = e.submitter, o = { ...form.dataset, ...by?.dataset };
+  if (o.confirm && !o.sure) {
+    e.preventDefault();
+    const add = await ask(o);
+    if (!add) return;
+    const extra = Object.entries(add).map(([name, value]) => make("input", { type: "hidden", name, value }));
+    form.append(...extra); form.dataset.sure = 1; form.requestSubmit(by);
+    delete form.dataset.sure; extra.forEach((x) => x.remove());
     return;
   }
-  if (form.method === "post") setTimeout(() => form.querySelectorAll("button:not([type=button])").forEach((b) => b.setAttribute("aria-busy", "true")));
+  if (form.method === "post") setTimeout(() => [by, ...form.querySelectorAll("button:not([type=button])")].forEach((b) => b?.setAttribute("aria-busy", "true")));
 });
 addEventListener("pageshow", () => document.querySelectorAll("[aria-busy]").forEach((b) => b.removeAttribute("aria-busy")));
 

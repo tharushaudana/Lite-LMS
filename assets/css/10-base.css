@@ -98,6 +98,11 @@ main{flex:1;width:100%;max-width:var(--w);margin:0 auto;padding:2.5rem 1rem 5rem
 .btn-danger{background:transparent;color:var(--bad);border-color:currentColor}.btn-danger:hover{background:var(--bad-soft);filter:none}
 .btn-live{background:var(--live);color:#fff}:root[data-mode=dark] .btn-live{color:#1b0410}
 .btn-wa{background:var(--wa);color:#fff}
+/* Buttons at the end of a table row: one line; .btn-icon shows its words on phones only */
+.acts .btn-danger{border-color:var(--line)}
+.acts .btn{white-space:nowrap}
+@media(min-width:46.01rem){.acts{flex-wrap:nowrap;justify-content:flex-end;gap:.5rem}.btn-icon{padding:0;width:2.25rem}.btn-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:46rem){.table.stackable .acts{padding-top:.5rem;gap:.5rem}.ask-end .btn{flex:1}}
 .link{background:none;border:0;padding:0;color:var(--accent-text);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 
 /* Status words */
@@ -195,8 +200,13 @@ input::file-selector-button{font:inherit;font-weight:600;border:0;border-radius:
 .bar{height:.5rem;border-radius:99px;background:var(--raised);overflow:hidden}.bar::-webkit-progress-bar{background:var(--raised)}.bar::-webkit-progress-value{background:var(--accent)}.bar::-moz-progress-bar{background:var(--accent)}
 progress.bar{appearance:none;border:0;width:100%;display:block}
 details>summary{cursor:pointer;font-weight:600;color:var(--accent-text);padding:var(--s2) 0}details[open]>summary{margin-bottom:var(--s3)}
-dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:1.5rem;width:min(28rem,calc(100vw - 2rem))}
-dialog::backdrop{background:rgb(4 10 18/.6)}
+dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0;width:min(29rem,calc(100vw - 2rem));box-shadow:0 1.5rem 4rem rgb(4 10 18/.35)}
+dialog>form{padding:1.6rem}dialog label.stack-s{display:block}dialog label b{font-weight:600}dialog p{color:var(--muted)}
+dialog::backdrop{background:rgb(4 10 18/.65)}
+dialog[open]{animation:ask .14s ease-out}@keyframes ask{from{opacity:0;transform:translateY(.5rem)}}
+dialog .btn-danger{background:var(--bad);color:var(--surface);border-color:transparent}dialog .btn-danger:hover{background:var(--bad);filter:brightness(1.1)}
+.ask-end{justify-content:flex-end;padding-top:var(--s2)}
+.picks{border-block:1px solid var(--line)}.picks .check{padding:.7rem 0}.picks .check+.check{border-top:1px solid var(--line)}
 
 /* Sign in and other pages without navigation */
 .plain main{max-width:27rem;display:flex;flex-direction:column;justify-content:center;padding-bottom:2rem}

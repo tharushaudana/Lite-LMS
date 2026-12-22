@@ -21,6 +21,8 @@ the one bold element. Keep everything around it quiet.
 | A few facts | `dl.facts` |
 | State | `.tag` + `tag-good`, `tag-warn`, `tag-bad`, `tag-live`: always a word, never colour alone |
 | One main action | `.btn`; the rest `.btn-quiet`; delete `.btn-danger` with `data-confirm` and `data-word="DELETE"` |
+| Buttons in a table row | last `td > .row.acts` with `.btn-s`; `.btn-icon` (icon, `<span>` word, `title`) for the rarer ones. One form for all rows: `form="id"` and `formaction` on the button |
+| Confirm | `data-confirm` on the form or the button, with `data-title`, `data-yes`, `data-note`, `data-word`, `data-pick`. Say what happens to whom, and if it can be undone |
 | Input | `.form > .field > label + input + .hint`; error text on top in `.note.note-bad` with `role="alert"` |
 | Message | `.note`, `Response::redirect(..., t('done'), 'ok')` |
 | Result box, rarely | `.panel`. If a page has more than two, make lists |

@@ -11,16 +11,25 @@
 <div class="row between"><p class="muted">@t('students.count', ['n' => $total])</p><a class="small" href="{{ url('/students/export', array_filter($f)) }}" rel="nofollow" download>@t('students.export')</a></div>
 @if(!$rows)<p class="empty">@t('students.none')</p>
 @else
-<form method="post" action="{{ url('/students/bulk') }}" data-confirm="@t('students.bulk_ask')" data-note="@t('students.note')" data-yes="@t('students.bulk_yes')">@csrf
-<table class="table stackable"><thead><tr><th><span class="sr">@t('students.pick')</span></th><th>@t('students.student')</th><th>@t('students.phone')</th><th>@t('students.access')</th><th>@t('students.last_seen')</th></tr></thead><tbody>
-@foreach($rows as $s)
-<tr><td class="tick"><input type="checkbox" name="ids[]" value="{{ $s['id'] }}" aria-label="@t('students.pick') {{ $s['name'] }}"></td>
+{{-- One form for the buttons of all rows: each button brings its own address, question and courses --}}
+<form method="post" id="row-form" action="{{ url('/students') }}">@csrf<input type="hidden" name="back" value="list"><input type="hidden" name="query" value="?{{ http_build_query(array_filter($f + ['page' => $page > 1 ? $page : 0])) }}"></form>
+<table class="table stackable"><thead><tr><th><span class="sr">@t('students.pick')</span></th><th>@t('students.student')</th><th>@t('students.phone')</th><th>@t('students.access')</th><th>@t('students.last_seen')</th><th><span class="sr">@t('students.actions')</span></th></tr></thead><tbody>
+@foreach($rows as $s)@php
+$mine = array_intersect_key($access[$s['id']] ?? [], $courses);
+$pick = static fn(string $st): array => array_intersect_key($courses, array_filter($mine, static fn($x, $id) => $x === $st && (!$f['course'] || $id === $f['course']), ARRAY_FILTER_USE_BOTH));
+$can = array_filter(['revoke' => $pick('active'), 'restore' => $pick('revoked'), 'give' => $mine ? [] : $courses]);
+@endphp
+<tr><td class="tick"><input type="checkbox" name="ids[]" form="bulk-form" value="{{ $s['id'] }}" aria-label="@t('students.pick') {{ $s['name'] }}"></td>
 <td><div><a href="{{ url('/students/' . $s['id']) }}"><b>{{ $s['name'] }}</b></a><br><span class="muted small num">{{ $s['student_id'] }}</span>@if($s['status'] !== 'active') <span class="tag tag-bad">@t('students.blocked')</span>@endif</div></td>
 <td data-label="@t('students.phone')" class="num">@if($s['phone'])<a href="{{ \Lite\WhatsApp::link($s['phone'], '') }}" target="_blank" rel="noopener">{{ \Lite\Phone::local($s['phone']) }}</a>@else{{ $s['username'] }}@endif</td>
 <td data-label="@t('students.access')"><span class="row">@foreach($access[$s['id']] ?? [] as $cid => $st)<span class="tag {{ $st === 'active' ? 'tag-good' : 'tag-warn' }}">{{ $courses[$cid] ?? '' }}{{ $st === 'active' ? '' : ', ' . t('students.revoked') }}</span>@endforeach</span></td>
-<td data-label="@t('students.last_seen')" class="small muted">{{ $s['last_login_at'] ? when(max($s['last_seen_at'], $s['last_login_at']), 'short') : t('students.never') }}</td></tr>
+<td data-label="@t('students.last_seen')" class="small muted">{{ $s['last_login_at'] ? when(max($s['last_seen_at'], $s['last_login_at']), 'short') : t('students.never') }}</td>
+<td><div class="row acts">@foreach($can as $do => $in)<button class="btn btn-quiet btn-s" form="row-form" formaction="{{ url('/students/' . $s['id']) }}" name="do" value="{{ $do }}" data-title="@t("students.title_$do")" data-confirm="@t("students.row_$do", ['name' => $s['name']])" data-pick="{{ json_encode($in, JSON_FORCE_OBJECT) }}" data-note="@t('students.note')" data-yes="@t("students.$do")">@t("students.$do")</button>@endforeach
+<button class="btn btn-quiet btn-s btn-icon" form="row-form" formaction="{{ url('/students/' . $s['id']) }}" name="do" value="password" title="@t('students.new_password')" data-title="@t('students.new_password')" data-confirm="@t('students.row_password', ['name' => $s['name']])" data-yes="@t('students.new_password')">@icon('lock')<span>@t('students.new_password')</span></button>
+<button class="btn btn-danger btn-s btn-icon" form="row-form" formaction="{{ url('/students/' . $s['id']) }}" name="do" value="delete" title="@t('students.delete')" data-title="@t('students.delete')" data-confirm="@t('students.ask_delete', ['name' => \Lite\Users::label($s)])" data-word="DELETE" data-word-label="@t('form.type_delete')" data-yes="@t('form.delete')">@icon('trash')<span>@t('form.delete')</span></button></div></td></tr>
 @endforeach
 </tbody></table>
+<form method="post" id="bulk-form" action="{{ url('/students/bulk') }}" data-confirm="@t('students.bulk_ask')" data-note="@t('students.note')" data-yes="@t('students.bulk_yes')">@csrf
 <fieldset class="panel stack-s" id="bulk"><legend class="sr">@t('students.bulk')</legend>
 <div class="row"><b>@t('students.bulk')</b><select name="course" aria-label="@t('students.course')" class="grow">@foreach($courses as $id => $code)<option value="{{ $id }}"{!! $id === $f['course'] ? ' selected' : '' !!}>{{ $code }}</option>@endforeach</select>
 <button class="btn btn-quiet" name="do" value="revoke">@t('students.revoke')</button><button class="btn btn-quiet" name="do" value="restore">@t('students.restore')</button></div>

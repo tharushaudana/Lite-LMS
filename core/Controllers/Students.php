@@ -152,6 +152,9 @@ final class Students
             case 'revoke':
             case 'restore':
             case 'give':
+                if (!$r->int('course')) { // the list asks for the course in its dialog; without JavaScript, choose it on the student's page
+                    return Response::redirect("/students/{$s['id']}");
+                }
                 $c = App::db()->one('SELECT id, code, title FROM courses WHERE id = ?', [$r->int('course')]) ?? throw new HttpError(404);
                 $status = $r->str('do') === 'revoke' ? 'revoked' : 'active';
                 Access::set($s, $c, $status, $note);
@@ -176,7 +179,7 @@ final class Students
                     return Response::redirect($back, t('form.type_delete'), 'bad');
                 }
                 Users::delete($s);
-                return Response::redirect('/students', t('students.deleted', ['name' => Users::label($s)]));
+                return Response::redirect($r->str('back') === 'list' ? $back : '/students', t('students.deleted', ['name' => Users::label($s)]));
         }
         throw new HttpError(422);
     }

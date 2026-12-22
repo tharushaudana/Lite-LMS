@@ -125,6 +125,14 @@ call('POST', "/students/{$n['id']}", ['do' => 'delete', 'confirm_word' => 'DELET
 check('deleted', Users::find($n['id']) === null);
 $n2 = user();
 check('number not reused', (int)substr($n2['student_id'], -4) === (int)substr($n['student_id'], -4) + 1);
+$n3 = user();
+$list = call('GET', '/students?seen=never');
+check('row buttons', str_contains($list->body, "formaction=\"/lms/students/{$n3['id']}\"") && str_contains($list->body, 'value="?seen=never"') && $GLOBALS['t_queries'] <= 10, $GLOBALS['t_queries']);
+$back = ['back' => 'list', 'query' => '?seen=never'];
+$r = call('POST', "/students/{$n3['id']}", ['do' => 'give', 'course' => (string)$c1['id']] + $back);
+check('row action returns to the same list', $r->headers['Location'] === '/lms/students?seen=never' && Access::canOpen(Users::find($n3["id"]), (int)$c1["id"]));
+check('no course chosen: nothing changes', call('POST', "/students/{$n3['id']}", ['do' => 'revoke'] + $back)->headers['Location'] === "/lms/students/{$n3['id']}" && Access::canOpen(Users::find($n3["id"]), (int)$c1["id"]));
+check('list address stays on this site', call('POST', "/students/{$n3['id']}", ['do' => 'delete', 'confirm_word' => 'DELETE', 'back' => 'list', 'query' => '//evil.example'])->headers['Location'] === '/lms/students' && Users::find($n3['id']) === null);
 check('staff are not students', call('POST', "/students/{$admin['id']}", ['do' => 'delete', 'confirm_word' => 'DELETE'])->status === 404);
 check('list with search', str_contains(call('GET', '/students?q=' . urlencode($a['name']))->body, $a['student_id']) && $GLOBALS['t_queries'] <= 10);
 check('like wildcards are text', !str_contains(call('GET', '/students?q=%25')->body, $a['student_id']));

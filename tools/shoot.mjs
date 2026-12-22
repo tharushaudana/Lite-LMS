@@ -1,11 +1,11 @@
 // Screenshots with headless Edge or Chrome (DevTools protocol, no packages). On Windows run it from PowerShell.
-// node tools/shoot.mjs --base http://127.0.0.1:8090 --cookie "name=value" --out .tmp --sizes 1280x900,390x844 [--full] [--scheme light] name=/path ...
+// node tools/shoot.mjs --base http://127.0.0.1:8090 --cookie "name=value" --out .tmp --sizes 1280x900,390x844 [--full] [--scheme light] [--do "js to run first, e.g. a click"] name=/path ...
 // Prints per page: status, transfer size, requests, first paint, console errors.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-const a = process.argv.slice(2), opt = { base: "", cookie: "", out: ".tmp", sizes: "1280x900,390x844", scheme: "", wait: "350" }, pages = [];
+const a = process.argv.slice(2), opt = { base: "", cookie: "", out: ".tmp", sizes: "1280x900,390x844", scheme: "", wait: "350", do: "" }, pages = [];
 let full = false;
 for (let i = 0; i < a.length; i++) a[i] === "--full" ? full = true : a[i].startsWith("--") ? opt[a[i].slice(2)] = a[++i] : pages.push(a[i]);
 const exe = [process.env.BROWSER_EXE, "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -30,6 +30,7 @@ for (const size of opt.sizes.split(",")) {
     ev = []; await send("Page.navigate", { url });
     for (let i = 0; i < 100 && !ev.some((e) => e.method === "Page.loadEventFired"); i++) await sleep(50);
     await sleep(+opt.wait);
+    if (opt.do) { const r = (await send("Runtime.evaluate", { expression: opt.do, returnByValue: true, userGesture: true, awaitPromise: true })).result; if (r?.result?.value !== undefined) console.log(name, r.result.value); await sleep(+opt.wait); }
     const doc = ev.find((e) => e.method === "Network.responseReceived" && e.params.type === "Document")?.params.response;
     const kb = ev.filter((e) => e.method === "Network.loadingFinished").reduce((n, e) => n + e.params.encodedDataLength, 0) / 1024;
     const js = (await send("Runtime.evaluate", { returnByValue: true, expression: `(()=>{const f=performance.getEntriesByName("first-contentful-paint")[0];return {fcp:f?Math.round(f.startTime):null,over:document.documentElement.scrollWidth-innerWidth}})()` })).result.result.value;
