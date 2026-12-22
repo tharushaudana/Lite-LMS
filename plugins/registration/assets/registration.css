@@ -1,10 +1,10 @@
 /* Course choices on the public form; the waiting/handled switch */
-.choice{border:1px solid var(--line);border-radius:var(--r-s);padding:.75rem .9rem;background:var(--surface)}
-.choice+.choice{margin-top:.5rem}
+.choice{border:1px solid var(--line);border-radius:var(--r-s);padding:1rem 1.1rem;background:var(--surface)}
+.choice+.choice{margin-top:.75rem}
 .choice:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
-.choice b,.choice .small{display:block}.choice b{font-weight:600;line-height:1.35}
+.choice b,.choice .small{display:block}.choice b{font-weight:600;line-height:1.45}.choice b+.small{margin-top:var(--s1)}
 @media(min-width:46.01rem){.acts{flex-wrap:nowrap}.acts .btn{white-space:nowrap}}
-.register legend{padding:0}.register>*+*{margin-top:1.5rem}
-.points{padding-left:1.2rem}.points li+li{margin-top:.25rem}
+.register legend{padding:0}.register>*+*{margin-top:1.9rem}
+.points{padding-left:1.2rem;line-height:1.65}.points+.check{margin-top:var(--s3)}.points li+li{margin-top:var(--s2)}
 .pick a{color:var(--muted);text-decoration:none;padding:.4rem .8rem;border-radius:var(--r-s);font-weight:550}
 .pick a:hover{background:var(--raised)}.pick a[aria-current]{background:var(--raised);color:var(--ink)}

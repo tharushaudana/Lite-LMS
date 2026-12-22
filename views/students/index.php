@@ -14,7 +14,7 @@
 <form method="post" action="{{ url('/students/bulk') }}" data-confirm="@t('students.bulk_ask')" data-note="@t('students.note')" data-yes="@t('students.bulk_yes')">@csrf
 <table class="table stackable"><thead><tr><th><span class="sr">@t('students.pick')</span></th><th>@t('students.student')</th><th>@t('students.phone')</th><th>@t('students.access')</th><th>@t('students.last_seen')</th></tr></thead><tbody>
 @foreach($rows as $s)
-<tr><td><input type="checkbox" name="ids[]" value="{{ $s['id'] }}" aria-label="@t('students.pick') {{ $s['name'] }}"></td>
+<tr><td class="tick"><input type="checkbox" name="ids[]" value="{{ $s['id'] }}" aria-label="@t('students.pick') {{ $s['name'] }}"></td>
 <td><div><a href="{{ url('/students/' . $s['id']) }}"><b>{{ $s['name'] }}</b></a><br><span class="muted small num">{{ $s['student_id'] }}</span>@if($s['status'] !== 'active') <span class="tag tag-bad">@t('students.blocked')</span>@endif</div></td>
 <td data-label="@t('students.phone')" class="num">@if($s['phone'])<a href="{{ \Lite\WhatsApp::link($s['phone'], '') }}" target="_blank" rel="noopener">{{ \Lite\Phone::local($s['phone']) }}</a>@else{{ $s['username'] }}@endif</td>
 <td data-label="@t('students.access')"><span class="row">@foreach($access[$s['id']] ?? [] as $cid => $st)<span class="tag {{ $st === 'active' ? 'tag-good' : 'tag-warn' }}">{{ $courses[$cid] ?? '' }}{{ $st === 'active' ? '' : ', ' . t('students.revoked') }}</span>@endforeach</span></td>

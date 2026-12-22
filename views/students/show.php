@@ -13,7 +13,7 @@
 <form method="post" action="{{ url('/students/' . $s['id']) }}"@if($do !== 'give') data-confirm="@t("students.ask_$do", ['name' => $s['name'], 'course' => $c['code']])" data-note="@t('students.note')" data-yes="@t("students.$do")"@endif>@csrf<input type="hidden" name="course" value="{{ $c['id'] }}"><button class="btn btn-quiet btn-s" name="do" value="{{ $do }}">@t("students.$do")</button></form></div></li>@endforeach
 </ul></section>
 @slot('student.panel', ['student' => $s])
-@if($log)<section><h2>@t('students.history')</h2><ul class="items">@foreach($log as $l)<li><div class="item"><span class="grow"><b>@t('log.' . $l['action'])@if($l['code']) {{ $l['code'] }}@endif</b><span class="muted small">{{ when($l['at']) }}@if($l['actor']), {{ $l['actor'] }}@endif @if($l['note']): {{ $l['note'] }}@endif</span></span></div></li>@endforeach</ul></section>@endif
+@if($log)<section><h2>@t('students.history')</h2><ul class="items">@foreach($log as $l)<li><div class="item"><span class="grow"><b>@t('log.' . $l['action'])@if($l['code']) {{ $l['code'] }}@endif</b><span class="muted small">{{ when($l['at']) }}@if($l['actor']), {{ $l['actor'] }}@endif</span>@if($l['note'])<span class="muted small">{{ $l['note'] }}</span>@endif</span></div></li>@endforeach</ul></section>@endif
 <section class="stack"><h2>@t('students.account')</h2>
 <form class="form" method="post" action="{{ url('/students/' . $s['id']) }}">@csrf
 <div class="field"><label for="n">@t('students.name')</label><input id="n" name="name" value="{{ $s['name'] }}" maxlength="100" required></div>

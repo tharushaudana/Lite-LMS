@@ -27,6 +27,12 @@ the one bold element. Keep everything around it quiet.
 | Empty | `.empty`: say what will appear and what to do |
 | Space | `.stack-s`, `.stack`, `.stack-l` set the distance between children; do not add margins one by one |
 
+Vertical space comes from one scale, `--s1` to `--s6`. The nearer two things belong together, the smaller the step: `--s1` title and
+its small line, `--s2` label and input or heading and text, `--s3` paragraphs or heading and list, `--s4` parts of one block,
+`--s5` after tabs or a page title, `--s6` between sections. Text directly after a heading already gets its distance from the
+base rules. Body text has line height 1.65, because Sinhala and Tamil letters are tall: never set less than 1.4 on text that can wrap,
+except large headings. Text must never touch a line, a button or an input.
+
 Colours only through variables (`--accent`, `--ink`, `--muted`, `--line`, `--raised` ...), so light, dark and each site's
 brand keep working. Text on `--accent` is `--on-accent`; links use `--accent-text`.
 

@@ -2,7 +2,7 @@
 <header class="course-head"><p class="muted">{{ $c['code'] }}@if(!$c['visible']) <span class="tag">@t('course.hidden')</span>@endif</p>
 <h1>{{ $c['title'] }}</h1>
 @if($staff)<p><a class="btn btn-quiet btn-s" href="{{ url("/courses/{$c['id']}/edit") }}">@icon('edit')@t('course.edit')</a></p>@endif</header>
-@if($next)<div class="stack-l"><span></span>@include('partials/next', ['k' => $next])<span></span></div>@endif
+@if($next)<div class="course-next">@include('partials/next', ['k' => $next])</div>@endif
 <div class="split" id="content">
 <div class="stack-l">
   @if($c['summary'])<div class="text">{!! $c['summary'] !!}</div>@endif
