@@ -8,6 +8,7 @@ my-site/
   config.php        name, address, colours, languages, plugins and their settings (start from config/config.example.php)
   secrets.php       optional: API keys, read by config.php; never in Git
   brand/            logo.webp or .png/.svg, favicon.png, extra *.css or *.js
+  htaccess.txt      optional: lines added to the web server rules, for example the PHP handler of your host
   lang/en.php       changed words only: return ['nav.home' => 'Start'];
   views/home.php    a changed copy of a core template; views/zoom/index.php changes the one of plugin "zoom"
   plugins/<key>/    your own plugins

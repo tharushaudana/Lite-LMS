@@ -133,7 +133,8 @@ final class Cli
         write_atomic(App::dataDir() . '/media/.htaccess', Media::rules(), 0644);
         $ht = strtr((string)file_get_contents(LITE_ROOT . '/config/htaccess.template'), ['{{base}}' => App::basePath(), '{{sandbox}}' => Media::SANDBOX, '{{active}}' => Media::ACTIVE,
             '{{media}}' => Media::link('media'), '{{tickets}}' => Media::link('tickets')]);
-        write_atomic(LITE_ROOT . '/public/.htaccess', $ht, 0644);
+        $own = App::siteDir() . '/htaccess.txt'; // extra lines of this host, for example the PHP version
+        write_atomic(LITE_ROOT . '/public/.htaccess', $ht . (is_file($own) ? "\n# From htaccess.txt of the site folder\n" . file_get_contents($own) : ''), 0644);
         foreach (['cache', 'log'] as $x) {
             is_dir(App::dataDir() . "/$x") || mkdir(App::dataDir() . "/$x", 0700, true);
         }
