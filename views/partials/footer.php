@@ -8,7 +8,7 @@ $langs = \Lite\App::cfg('langs');
 @endphp
 <footer class="foot"><div class="foot-in">
 @if(!$slim && !empty($foot['links']))
-<div class="foot-top"><div class="foot-about">@if(\Lite\App::cfg('logo'))<img src="{{ \Lite\Assets::url(\Lite\App::cfg('logo')) }}" alt="" height="40" loading="lazy">@endif
+<div class="foot-top"><div class="foot-about">@if(\Lite\Assets::has((string)\Lite\App::cfg('logo')))<img src="{{ \Lite\Assets::url(\Lite\App::cfg('logo')) }}" alt="" height="40" loading="lazy">@endif
 <p><b>{{ $foot['owner'] ?? \Lite\App::cfg('name') }}</b></p>@if(!empty($foot['about']))<p>@t($foot['about'])</p>@endif</div>
 @foreach($foot['links'] as $title => $links)<nav aria-label="@t($title)"><h2>@t($title)</h2><ul>@foreach($links as $name => $l)<li><a href="{{ $href($l) }}"{!! $out($l) !!}>@t($name)</a></li>@endforeach</ul></nav>
 @endforeach</div>

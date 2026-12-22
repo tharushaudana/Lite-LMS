@@ -7,7 +7,7 @@ $counts = \Lite\Auth::isStaff() ? \Lite\App::filter('nav.counts', []) : [];
 <body data-cancel="@t('form.cancel')" data-in-min="@t('time.in_min')" data-in-hour="@t('time.in_hour')">
 <a class="skip" href="#main">@t('nav.skip')</a>
 <header class="top"><div class="top-in">
-  <a class="brand" href="{{ url('/') }}">@if(\Lite\App::cfg('logo'))<img src="{{ \Lite\Assets::url(\Lite\App::cfg('logo')) }}" alt="{{ \Lite\App::cfg('name') }}" height="34">@else{{ \Lite\App::cfg('name') }}@endif</a>
+  <a class="brand" href="{{ url('/') }}">@if(\Lite\Assets::has((string)\Lite\App::cfg('logo')))<img src="{{ \Lite\Assets::url(\Lite\App::cfg('logo')) }}" alt="{{ \Lite\App::cfg('name') }}" height="34">@else{{ \Lite\App::cfg('name') }}@endif</a>
   <nav class="nav" aria-label="@t('nav.main')">
   @foreach($nav as $n)
     <a href="{{ url($n['path']) }}"{!! $opt['nav'] === $n['key'] ? ' aria-current="page"' : '' !!}>@t($n['label'])@if(!empty($counts[$n['key']])) <span class="count">{{ $counts[$n['key']] }}</span>@endif</a>

@@ -7,7 +7,7 @@ return [
     'lang' => 'en',
     'langs' => ['en' => 'English', 'si' => 'සිංහල'],
     'data' => '/home/account/lite-lms/data',       // outside the web root, on a local disk
-    'logo' => 'logo.png',                          // in <site>/brand/
+    'logo' => '',                                  // for example logo.png in <site>/brand/; empty = the name as text
     'theme' => [
         'mode' => 'auto',                          // light, dark or auto
         'light' => ['accent' => '#1c5fd4', 'accent-text' => '#1c5fd4'],
