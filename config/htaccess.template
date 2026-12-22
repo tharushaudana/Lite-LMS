@@ -16,7 +16,7 @@ CacheLookup off
 RewriteEngine On
 RewriteBase {{base}}/
 RewriteRule .* - [E=Cache-Control:no-cache]
-
+{{https}}
 # The folders behind the tickets are never reachable by their own name.
 # (Their names are secret as well: no rule has to be perfect.)
 RewriteCond %{THE_REQUEST} \s\S*/_(m|t)- [NC]

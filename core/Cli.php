@@ -132,13 +132,23 @@ final class Cli
         write_atomic(LITE_ROOT . '/public/_build/.htaccess', "<IfModule mod_headers.c>\nHeader set Cache-Control \"public, max-age=31536000, immutable\"\n</IfModule>\n", 0644);
         write_atomic(App::dataDir() . '/media/.htaccess', Media::rules(), 0644);
         $ht = strtr((string)file_get_contents(LITE_ROOT . '/config/htaccess.template'), ['{{base}}' => App::basePath(), '{{sandbox}}' => Media::SANDBOX, '{{active}}' => Media::ACTIVE,
-            '{{media}}' => Media::link('media'), '{{tickets}}' => Media::link('tickets')]);
+            '{{https}}' => self::httpsRule(), '{{media}}' => Media::link('media'), '{{tickets}}' => Media::link('tickets')]);
         $own = App::siteDir() . '/htaccess.txt'; // extra lines of this host, for example the PHP version
         write_atomic(LITE_ROOT . '/public/.htaccess', $ht . (is_file($own) ? "\n# From htaccess.txt of the site folder\n" . file_get_contents($own) : ''), 0644);
         foreach (['cache', 'log'] as $x) {
             is_dir(App::dataDir() . "/$x") || mkdir(App::dataDir() . "/$x", 0700, true);
         }
         return self::say('Built ' . count($map) . ' assets, build ' . App::build());
+    }
+
+    /**
+     * Send http:// visitors to https://. Only when a proxy in front says that the visitor came over http: without that
+     * header we cannot know it, and a wrong guess would be an endless redirect.
+     */
+    private static function httpsRule(): string
+    {
+        $host = parse_url((string)App::cfg('url'), PHP_URL_HOST);
+        return App::https() && $host ? "RewriteCond %{HTTP:X-Forwarded-Proto} ^http$ [NC]\nRewriteRule ^ https://$host%{REQUEST_URI} [R=301,L]\n" : '';
     }
 
     private static function rmTree(string $dir): void
