@@ -61,7 +61,7 @@ return [
 | `access.changed` | event | user, course, new status, old status or null | `active` or `revoked` |
 | `course.deleting` | event | course | |
 | `moodle.import`, `moodle.wipe` | event | `MoodleImport` | Copy your own tables from Moodle |
-| `slot:layout.top`, `slot:course.side`, `slot:student.panel`, `slot:account.panel`, `slot:login.bottom`, `slot:system.panel` | slot | data array | Return HTML from `View::render()` |
+| `slot:layout.top`, `slot:course.side`, `slot:student.panel`, `slot:account.panel`, `slot:login.bottom`, `slot:system.panel` | slot | data array | Return HTML from `View::render()`. `course.side`: one element with the classes `split-side split-first`; it comes first on phones |
 
 `App::fire`, `App::filter` and `App::slot` catch and log errors, so a broken plugin loses its part of the page and nothing
 more. Fire your own hooks as `<key>.<name>`.

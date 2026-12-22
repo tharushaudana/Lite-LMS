@@ -10,6 +10,10 @@
   action you are back in the same filtered list.
 - New confirm dialog with a title, the course to choose when there are several, and a clear main button. Buttons can carry their
   own question (`data-confirm`, `data-title`, `data-pick` ...), so one form can serve a whole table.
+- Phones: calmer pages. On the course page the recordings come right after the title, then the topics, then the news. Courses are short
+  lines with a small picture, lists of students, attendance, classes and logs are short cards, the bar of a running class is one line.
+- Long course, topic and announcement texts show their first paragraph; the rest opens with one tap (`split_lead()`).
+- `course.side` is now drawn before the topics; what it prints should be one element with the classes `split-side split-first`.
 - `htaccess.txt` in the site folder: own lines for the web server.
 - Behind a proxy such as Cloudflare, `http://` addresses now lead to `https://`.
 - New footer: about text, groups of links, small links and the languages, all from `footer` in the site config.

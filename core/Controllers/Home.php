@@ -43,6 +43,6 @@ final class Home
         $rows = App::filter('feed', $rows, $u, $ids);
         usort($rows, static fn($a, $b) => $b['at'] <=> $a['at']);
         $codes = array_column($courses, 'code', 'id');
-        return array_map(static fn($f) => $f + ['code' => $codes[$f['course_id']] ?? ''], array_slice($rows, 0, 7));
+        return array_map(static fn($f) => $f + ['code' => $codes[$f['course_id']] ?? ''], array_slice($rows, 0, 5));
     }
 }

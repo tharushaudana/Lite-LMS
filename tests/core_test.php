@@ -115,6 +115,11 @@ as_user($org);
 check('no token', call('POST', '/students/new', ['name' => 'X'], ['raw' => true])->status === 403);
 check('cross site', call('POST', '/students/new', [], ['server' => ['HTTP_SEC_FETCH_SITE' => 'cross-site']])->status === 403);
 check('other origin', call('POST', '/students/new', [], ['server' => ['HTTP_ORIGIN' => 'https://evil.example']])->status === 403);
+check('short text is not folded', split_lead('<p>a</p><p>b</p>') === ['<p>a</p><p>b</p>', '']);
+$long = str_repeat('word ', 90);
+check('long text keeps its first paragraph', split_lead("<p>a</p><h4>b</h4><p>$long</p>") === ['<p>a</p>', "<h4>b</h4><p>$long</p>"]);
+check('long text without a first paragraph is folded whole', split_lead("<ul><li>$long</li></ul>") === ['', "<ul><li>$long</li></ul>"] && split_lead("<p>$long</p>") === ["<p>$long</p>", '']);
+
 $r = call('POST', '/students/new', ['name' => 'New <b>Person</b>', 'phone' => '077 999 8887', 'courses' => [(string)$c1['id']]]);
 check('student created', $r->status === 200 && ($r->headers['Cache-Control'] ?? '') === 'no-store' && !str_contains($r->body, '<b>Person</b>'));
 $n = Users::byPhone('+94779998887');

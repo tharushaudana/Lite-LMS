@@ -108,7 +108,7 @@ main{flex:1;width:100%;max-width:var(--w);margin:0 auto;padding:2.5rem 1rem 5rem
 .btn-danger{background:transparent;color:var(--bad);border-color:currentColor}.btn-danger:hover{background:var(--bad-soft);filter:none}
 .btn-live{background:var(--live);color:#fff}:root[data-mode=dark] .btn-live{color:#1b0410}
 .btn-wa{background:var(--wa);color:#fff}
-/* Buttons at the end of a table row: one line; .btn-icon shows its words on phones only */
+/* Buttons at the end of a table row: one line; .btn-icon keeps its words for screen readers */
 .acts .btn-danger{border-color:var(--line)}
 .acts .btn{white-space:nowrap}
 @media(min-width:46.01rem){.acts{flex-wrap:nowrap;justify-content:flex-end;gap:.5rem}.btn-icon{padding:0;width:2.25rem}.btn-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -129,8 +129,9 @@ a.item:hover{background:var(--raised)}
 .item>.icon{width:1.5rem;height:1.5rem;color:var(--accent-text)}
 .item b{font-weight:600;display:block;line-height:1.45}.item .grow span{display:block}.item .grow b+span{margin-top:var(--s1)}
 .item.is-off{opacity:.6}
+/* One column on phones, in the order of the page: what a plugin puts first (recordings), the topics, the news */
 .split{display:grid;gap:var(--s6) 4rem}
-@media(min-width:60rem){.split{grid-template-columns:minmax(0,1fr) 19rem}}
+@media(min-width:60rem){.split{grid-template-columns:minmax(0,1fr) 19rem;grid-template-rows:auto 1fr}.split-main{grid-area:1/1/span 2}.split-side{grid-column:2;align-self:start}.split-first+.split-main~.split-side{grid-row:2}}
 
 /* Courses */
 .courses{display:grid;gap:2.25rem 1.75rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));list-style:none;padding:0}
@@ -193,7 +194,7 @@ input::file-selector-button{font:inherit;font-weight:600;border:0;border-radius:
 .table td{padding:.95rem .6rem;border-bottom:1px solid var(--line);vertical-align:baseline}.table td a:has(b){text-decoration:none}.table td a:has(b):hover{text-decoration:underline}
 .table [type=checkbox]{width:1.2rem;height:1.2rem;margin:0;vertical-align:-.2rem;accent-color:var(--accent)}.table td :is(div,p).small{margin-top:var(--s1)}
 .table tbody tr:hover{background:color-mix(in srgb,var(--raised) 55%,transparent)}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}.table+h3{margin-top:var(--s5)}
 @media(max-width:46rem){
   .table.stackable thead{display:none}.table.stackable,.table.stackable tbody{display:block}
   .table.stackable tr{display:block;padding:1.1rem 0;border-bottom:1px solid var(--line)}
@@ -209,6 +210,9 @@ input::file-selector-button{font:inherit;font-weight:600;border:0;border-radius:
 .pager{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:var(--s4)}
 .bar{height:.5rem;border-radius:99px;background:var(--raised);overflow:hidden}.bar::-webkit-progress-bar{background:var(--raised)}.bar::-webkit-progress-value{background:var(--accent)}.bar::-moz-progress-bar{background:var(--accent)}
 progress.bar{appearance:none;border:0;width:100%;display:block}
+.more>summary{display:inline-flex;align-items:center;gap:.4rem;list-style:none;min-height:2.75rem;font-size:1rem}.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"";width:.45rem;height:.45rem;border:solid;border-width:0 2px 2px 0;transform:translateY(-.12rem) rotate(45deg)}.more[open]>summary::after{transform:translateY(.12rem) rotate(225deg)}
+.text+.more,.topic>.more{margin-top:var(--s2)}
 details>summary{cursor:pointer;font-weight:600;color:var(--accent-text);padding:var(--s2) 0}details[open]>summary{margin-bottom:var(--s3)}
 dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0;width:min(29rem,calc(100vw - 2rem));box-shadow:0 1.5rem 4rem rgb(4 10 18/.35)}
 dialog>form{padding:1.6rem}dialog label.stack-s{display:block}dialog label b{font-weight:600}dialog p{color:var(--muted)}
@@ -229,5 +233,32 @@ dialog .btn-danger{background:var(--bad);color:var(--surface);border-color:trans
 .player-bar{display:flex;align-items:center;gap:.75rem;padding:.4rem .75rem;background:var(--surface);border-bottom:1px solid var(--line)}
 .player-bar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .player iframe{flex:1;width:100%;border:0;background:#000}
+
+/* Phones: calmer. Less height for the same things, one clear action per row, big enough to tap */
+@media(max-width:46rem){
+  :root{--s5:1.5rem;--s6:2.25rem}
+  main{padding:1.35rem 1rem 3rem}h2{font-size:1.25rem}
+  .btn-s{min-height:2.5rem}.crumb{margin-bottom:var(--s2);padding:.35rem 0}
+  .livebar{flex-wrap:nowrap;justify-content:space-between;padding:.5rem 1rem}.livebar>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.livebar .code{display:none}.livebar .btn{flex:none}
+  .course-head{margin-bottom:var(--s5)}.course-head h1{font-size:1.5rem}
+  .next{padding-left:1.1rem}.next-time{font-size:2.75rem}.next .btn-lg{flex:1}
+  /* A course is a line with a small picture, not a poster */
+  .courses{gap:0;border-top:1px solid var(--line)}.courses>li{border-bottom:1px solid var(--line)}
+  .course{display:grid;grid-template-columns:7rem 1fr;column-gap:1rem;align-content:center;padding:.9rem 0}.course-pic{grid-row:1/3;align-self:center;border-radius:var(--r-s);font-size:.95rem}
+  .course h3{margin:0;font-size:1.05rem;line-height:1.35;align-self:end}.course p{align-self:start}
+  .item{padding:.85rem .25rem;gap:.85rem}
+  .topic{padding:0 0 2.25rem 1.35rem;margin-left:.4rem}.topic h2{font-size:1.2rem}
+  .mover{gap:0;margin-left:-.6rem}.mover .btn{border-color:transparent;padding:.25rem .6rem}
+  .items>li.row:has(>.btn){padding-bottom:.6rem;gap:0 .75rem;justify-content:flex-end}.items>li.row:has(>.btn)>.item{padding-bottom:.35rem}
+  .account-acts .btn,.account-acts form{width:100%}
+  .foot-top{grid-template-columns:1fr 1fr;gap:1.4rem 1.5rem;padding:1.75rem 0 1.4rem}.foot-about img{display:none}.foot li a{padding:.4rem 0}.foot-end{padding:.9rem 0}
+  /* Short cards: the name leads, small facts follow in one or two lines */
+  .table.brief tr{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;padding:.95rem 0}
+  .table.brief td{flex:none;max-width:100%;padding:0;font-size:.925rem;gap:.3rem .4rem}
+  .table.brief .lead{order:-1;flex:1 1 60%;font-size:1.0625rem}.table.brief .res{order:-1}.table.brief .end{margin-left:auto}
+  .table.stackable.brief td[data-label]::before{flex:none;font-size:inherit}
+  .table.brief .tick{top:.8rem}.table.brief .tick+td{flex-basis:100%}
+  .table.brief .acts{padding-top:0;flex-wrap:nowrap}.btn-icon{padding:0;width:2.75rem}.btn-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important}}
 @media print{.top,.tabbar,.btn,.foot{display:none}}

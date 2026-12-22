@@ -112,6 +112,22 @@ function write_atomic(string $file, string $data, int $mode = 0640): void
     }
 }
 
+/**
+ * Long text for a small screen: the first paragraph, and the rest to fold away. Short text comes back whole.
+ *
+ * @return array{0:string,1:string} cleaned HTML in, cleaned HTML out
+ */
+function split_lead(string $html, int $limit = 320): array
+{
+    if (mb_strlen(strip_tags($html)) <= $limit) {
+        return [$html, ''];
+    }
+    if (!preg_match('#^\s*(<p\b[^>]*>.*?</p>)\s*(.*)$#isuD', $html, $m)) {
+        return ['', $html];
+    }
+    return [$m[1], $m[2]]; // one long paragraph stays open
+}
+
 function str_random(int $bytes = 32): string
 {
     return bin2hex(random_bytes($bytes));

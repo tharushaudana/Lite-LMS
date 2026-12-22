@@ -13,11 +13,11 @@
 @endforeach</ul>@endif</section>
 <section><h2>@t('zoom.past')</h2>
 @if(!$past)<p class="empty">@t('zoom.none_past')</p>@else
-<table class="table stackable"><thead><tr><th>@t('zoom.when')</th><th>@t('zoom.class')</th><th>@t('zoom.att_title')</th><th>@t('zoom.recording')</th></tr></thead><tbody>
+<table class="table stackable brief"><thead><tr><th>@t('zoom.when')</th><th>@t('zoom.class')</th><th>@t('zoom.att_title')</th><th>@t('zoom.recording')</th></tr></thead><tbody>
 @foreach($past as $k)<tr><td class="nowrap num">{{ when($k['starts_at'], 'short') }}</td>
-<td><div><a href="{{ url('/zoom/' . $k['id']) }}"><b>{{ $k['title'] }}</b></a><br><span class="muted small">{{ $k['code'] }}</span></div></td>
-<td data-label="@t('zoom.att_title')">@if($k['status'] === 'cancelled')@include('zoom::tag', ['state' => 'cancelled'])@elseif(!empty($counts[$k['id']]['all']))<span class="num">@t('zoom.present_of', ['n' => $counts[$k['id']]['present'] ?? 0, 'of' => $counts[$k['id']]['all'] ?? 0])</span>@endif</td>
-<td data-label="@t('zoom.recording')">@if($k['recs'])<span class="tag{{ $k['published'] ? ' tag-good' : ' tag-warn' }}">@t($k['published'] ? 'zoom.rec_published' : 'zoom.rec_draft')</span>@endif</td></tr>@endforeach
+<td class="lead"><div><a href="{{ url('/zoom/' . $k['id']) }}"><b>{{ $k['title'] }}</b></a><br><span class="muted small">{{ $k['code'] }}</span></div></td>
+<td>@if($k['status'] === 'cancelled')@include('zoom::tag', ['state' => 'cancelled'])@elseif(!empty($counts[$k['id']]['all']))<span class="num">@t('zoom.present_of', ['n' => $counts[$k['id']]['present'] ?? 0, 'of' => $counts[$k['id']]['all'] ?? 0])</span>@endif</td>
+<td{!! $k['recs'] ? ' data-label="' . e(t('zoom.recording')) . '"' : '' !!}>@if($k['recs'])<span class="tag{{ $k['published'] ? ' tag-good' : ' tag-warn' }}">@t($k['published'] ? 'zoom.rec_published' : 'zoom.rec_draft')</span>@endif</td></tr>@endforeach
 </tbody></table>
 @include('partials/pager', ['page' => $page, 'more' => $more, 'path' => '/zoom', 'query' => array_filter(['course' => $course])])@endif</section>
 </div>

@@ -90,5 +90,8 @@ document.querySelectorAll("[data-refresh][id]").forEach((el) => {
   setTimeout(again, el.dataset.refresh * 1000);
 });
 
+// A link to one announcement opens its text.
+document.getElementById(location.hash.slice(1))?.querySelector("details")?.setAttribute("open", "");
+
 // Phones: the open tab is in view even when it is the last one.
 document.querySelectorAll(".tabs [aria-current]").forEach((a) => { a.parentElement.scrollLeft = a.offsetLeft - 60; });
