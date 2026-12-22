@@ -1,0 +1,1 @@
+<nav class="tabs" aria-label="@t('nav.system')">@foreach(['index' => '/system', 'staff' => '/system/staff', 'settings' => '/system/settings'] as $k => $p)<a href="{{ url($p) }}"{!! $k === $tab ? ' aria-current="page"' : '' !!}>@t($k === 'index' ? 'system.health' : "system.$k")</a>@endforeach</nav>

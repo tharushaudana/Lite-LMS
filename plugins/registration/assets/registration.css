@@ -1,0 +1,10 @@
+/* Course choices on the public form; the waiting/handled switch */
+.choice{border:1px solid var(--line);border-radius:var(--r-s);padding:.75rem .9rem;background:var(--surface)}
+.choice+.choice{margin-top:.5rem}
+.choice:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.choice b,.choice .small{display:block}.choice b{font-weight:600;line-height:1.35}
+@media(min-width:46.01rem){.acts{flex-wrap:nowrap}.acts .btn{white-space:nowrap}}
+.register legend{padding:0}.register>*+*{margin-top:1.5rem}
+.points{padding-left:1.2rem}.points li+li{margin-top:.25rem}
+.pick a{color:var(--muted);text-decoration:none;padding:.4rem .8rem;border-radius:var(--r-s);font-weight:550}
+.pick a:hover{background:var(--raised)}.pick a[aria-current]{background:var(--raised);color:var(--ink)}

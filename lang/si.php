@@ -1,0 +1,28 @@
+<?php
+// Sinhala: everything a student sees. Staff pages fall back to English.
+return [
+    'nav.home' => 'මුල් පිටුව', 'nav.courses' => 'පාඨමාලා', 'nav.me' => 'මගේ', 'nav.main' => 'ප්‍රධාන මෙනුව', 'nav.skip' => 'අන්තර්ගතයට යන්න',
+    'day.today' => 'අද', 'day.tomorrow' => 'හෙට', 'day.yesterday' => 'ඊයේ', 'time.in_min' => 'තව විනාඩි {n}කින්', 'time.in_hour' => 'තව පැය {h} විනාඩි {m}කින්',
+    'home.hello' => 'ආයුබෝවන්, {name}', 'home.no_class' => 'දැනට පන්තියක් සැලසුම් කර නැත. පන්තියක් එක් කළ විට මෙහි පෙන්වයි.', 'home.no_course' => 'ඔබට තවම පාඨමාලා නැත. පන්ති සංවිධායක ඔබට ප්‍රවේශය ලබා දෙයි.',
+    'home.later' => 'ඊට පසු', 'home.courses' => 'ඔබේ පාඨමාලා', 'home.new' => 'අලුත් දේවල්',
+    'next.title' => 'ඊළඟ පන්තිය', 'next.live' => 'දැන් සජීවීව', 'next.join' => 'පන්තියට සම්බන්ධ වන්න', 'next.join_opens' => 'පන්තිය ආරම්භ වීමට පෙර සම්බන්ධ වීමේ බොත්තම මෙහි පෙන්වයි.',
+    'course.paused_tag' => 'නවතා ඇත', 'course.paused' => '{course} සඳහා ඔබේ ප්‍රවේශය තාවකාලිකව නවතා ඇත. කරුණාකර පන්ති සංවිධායකට පණිවිඩයක් එවන්න.', 'course.empty' => 'තවම කිසිවක් නැත. පන්තිය ඉදිරියට යන විට slides සහ files මෙහි එකතු වේ.',
+    'course.opened' => 'බැලුවා', 'course.unopened' => 'අලුත්', 'course.file_missing' => 'මෙම ගොනුව නැත. කරුණාකර සංවිධායකට දන්වන්න.',
+    'kind.file' => 'ගොනුව', 'kind.deck' => 'Slides', 'kind.link' => 'සබැඳිය', 'kind.page' => 'පිටුව', 'news.title' => 'නිවේදන', 'news.all' => 'සියලු නිවේදන', 'news.none' => 'තවම නිවේදන නැත.', 'news.open' => 'විවෘත කරන්න',
+    'player.full' => 'සම්පූර්ණ තිරය',
+    'login.title' => 'පිවිසෙන්න', 'login.name' => 'පරිශීලක නාමය', 'login.name_hint' => 'ඔබේ දුරකථන අංකය (0771234567) හෝ student ID එකද භාවිත කළ හැක.', 'login.password' => 'මුරපදය', 'login.show' => 'පෙන්වන්න', 'login.button' => 'පිවිසෙන්න',
+    'login.forgot' => 'මුරපදය අමතකද?', 'login.forgot_help' => 'පන්ති සංවිධායකට පණිවිඩයක් එවන්න. අලුත් මුරපදයක් එවනු ඇත.', 'login.wrong' => 'පරිශීලක නාමය හෝ මුරපදය වැරදියි.',
+    'login.too_many' => 'උත්සාහයන් වැඩියි. විනාඩි 15ක් රැඳී සිටින්න, නැතහොත් සංවිධායකගෙන් අලුත් මුරපදයක් ඉල්ලන්න.', 'login.closed' => 'මෙම අඩවිය තවම සිසුන්ට විවෘත නැත.',
+    'password.title' => 'මුරපදය වෙනස් කරන්න', 'password.first_title' => 'ඔබේම මුරපදයක් තෝරන්න', 'password.first_help' => 'ඔබ පිවිසුණේ තාවකාලික මුරපදයකිනි. ඔබ පමණක් දන්නා එකක් තෝරන්න.', 'password.current' => 'දැනට ඇති මුරපදය',
+    'password.new' => 'අලුත් මුරපදය', 'password.again' => 'අලුත් මුරපදය නැවත', 'password.hint' => 'අවම වශයෙන් අකුරු {n}ක්.', 'password.save' => 'මුරපදය සුරකින්න', 'password.short' => 'අවම වශයෙන් අකුරු {n}ක් යොදන්න.',
+    'password.easy' => 'මෙම මුරපදය අනුමාන කිරීම පහසුයි. වෙනත් එකක් තෝරන්න.', 'password.same' => 'පරණ මුරපදයට වඩා වෙනස් එකක් තෝරන්න.', 'password.mismatch' => 'මුරපද දෙක සමාන නැත.', 'password.wrong_current' => 'දැනට ඇති මුරපදය වැරදියි.', 'password.done' => 'මුරපදය සුරැකුවා.',
+    'account.title' => 'මගේ ගිණුම', 'account.language' => 'භාෂාව', 'account.security' => 'ආරක්ෂාව', 'account.sign_out' => 'ඉවත් වන්න', 'account.others' => 'වෙනත් උපාංග {n}ක් ඉවත් කරන්න', 'account.others_done' => 'වෙනත් උපාංග ඉවත් කළා.',
+    'students.id' => 'Student ID', 'students.phone' => 'WhatsApp අංකය', 'form.save' => 'සුරකින්න', 'form.saved' => 'සුරැකුවා.', 'form.cancel' => 'අවලංගු කරන්න',
+    'error.home' => 'මුල් පිටුවට', 'error.ref' => 'යොමු අංකය:', 'error.signed_out' => 'ඔබ ඉවත් වී ඇත. නැවත පිවිසෙන්න.', 'error.form_expired' => 'මෙම පෝරමය කල් ඉකුත් වී ඇත. පිටුව නැවත පූරණය කර උත්සාහ කරන්න.',
+    'error.403' => 'මෙය විවෘත කළ නොහැක', 'error.403_help' => 'ඔබේ ගිණුමට මෙම පිටුවට ප්‍රවේශය නැත.', 'error.404' => 'පිටුව හමු නොවීය', 'error.404_help' => 'සබැඳිය පරණ විය හැක, නැතහොත් ඔබට ප්‍රවේශය නැත.',
+    'error.429' => 'උත්සාහයන් වැඩියි', 'error.429_help' => 'විනාඩි කිහිපයක් රැඳී සිටින්න.', 'error.500' => 'අපගේ පැත්තෙන් දෝෂයක්', 'error.500_help' => 'විනාඩියකින් නැවත උත්සාහ කරන්න. නැවතත් සිදු වුවහොත් පහත යොමු අංකය සංවිධායකට එවන්න.',
+    'error.503' => 'මේ මොහොතේ කාර්යබහුලයි', 'error.503_help' => 'තත්පර කිහිපයකින් නැවත උත්සාහ කරන්න.',
+    'wa.new' => "ආයුබෝවන් {name}! 👋\n\nඔබේ {site} ගිණුම සූදානම්.\n\n{url}\nUsername: {username}\nතාවකාලික මුරපදය: {password}\nශිෂ්‍ය අංකය: {id}\n\nඔබේ පාඨමාලා:\n{courses}\n\nමුලින්ම ඇතුළු වන විට ඔබේම මුරපදයක් තෝරන්න.",
+    'wa.reset' => "ආයුබෝවන් {name}! 👋\n\nඔබේ නව {site} මුරපදය මෙන්න.\n\n{url}\nUsername: {username}\nතාවකාලික මුරපදය: {password}\n\nඇතුළු වූ පසු ඔබේම මුරපදයක් තෝරන්න.",
+    'wa.existing' => "ආයුබෝවන් {name}! 👋\n\nඔබට දැන් මෙම පාඨමාලා විවෘතයි:\n{courses}\n\nඔබට දැනටමත් ඇති ගිණුමෙන් ඇතුළු වන්න:\n{url}\nUsername: {username}",
+];

@@ -1,0 +1,5 @@
+{{-- $d: title, notes, starts_at, minutes --}}
+<div class="field"><label for="title">@t('zoom.title_label')</label><input id="title" name="title" value="{{ $d['title'] }}" maxlength="120" required><p class="hint">@t('zoom.title_hint')</p></div>
+<div class="zoom-pair"><div class="field"{!! $new ? ' data-when="when:later"' : '' !!}><label for="at">@t('zoom.starts')</label><input id="at" type="datetime-local" name="starts_at" value="{{ $d['starts_at'] ? when($d['starts_at'], 'Y-m-d\TH:i') : '' }}" required></div>
+<div class="field"><label for="len">@t('zoom.length')</label><select id="len" name="minutes">@foreach(array_unique([...\LitePlugin\Zoom\Classes::LENGTHS, (int)$d['minutes']]) as $m)@if($m > 0)<option value="{{ $m }}"{!! $m === (int)$d['minutes'] ? ' selected' : '' !!}>{{ \LitePlugin\Zoom\Classes::length($m) }}</option>@endif @endforeach</select></div></div>
+<div class="field"><label for="notes">@t('zoom.notes')</label><textarea id="notes" name="notes" rows="3" maxlength="1500">{{ $d['notes'] }}</textarea><p class="hint">@t('zoom.notes_hint')</p></div>

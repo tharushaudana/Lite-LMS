@@ -1,0 +1,66 @@
+# Written by "php bin/lite build" from config/htaccess.template. Do not edit: your change would be lost.
+Options -Indexes
+DirectoryIndex index.php
+FileETag MTime Size
+AddType application/speculationrules+json .rules
+AddType text/javascript .js .mjs
+AddType font/woff2 .woff2
+AddType application/wasm .wasm
+
+# No host page cache: it would show one student's page to another.
+<IfModule LiteSpeed>
+CacheLookup off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase {{base}}/
+RewriteRule .* - [E=Cache-Control:no-cache]
+
+# The folders behind the tickets are never reachable by their own name.
+# (Their names are secret as well: no rule has to be perfect.)
+RewriteCond %{THE_REQUEST} \s\S*/_(m|t)- [NC]
+RewriteRule ^ - [F]
+# Letters, "-" and "_" written as %xx: no browser does that, only someone who wants to get around the rule above.
+RewriteCond %{THE_REQUEST} \s[^?\s]*%(2d|5f|[46][1-9a-f]|[57][0-9a]) [NC]
+RewriteRule ^ - [F]
+RewriteCond %{HTTP:Service-Worker} ^script$ [NC]
+RewriteRule ^ - [F]
+
+# Course files: when a ticket exists, the web server sends the file. PHP is not started.
+RewriteCond %{DOCUMENT_ROOT}{{base}}/{{tickets}}/$1-$2 -f
+RewriteCond %{DOCUMENT_ROOT}{{base}}/{{media}}/$1/$3 -f
+RewriteRule ^media/([0-9]+)/([0-9a-f]{40})/(.+)$ {{media}}/$1/$3 [L,E=LITEFILE:1]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+# Long caching of /_build/ is set in _build/.htaccess, headers of course files again in the media folder's own .htaccess.
+Header set X-Content-Type-Options "nosniff"
+Header set X-Robots-Tag "noindex, nofollow" env=LITEFILE
+Header set Access-Control-Allow-Origin "*" env=LITEFILE
+Header set Cross-Origin-Resource-Policy "cross-origin" env=LITEFILE
+Header set Cache-Control "private, max-age=86400" env=LITEFILE
+Header set X-Robots-Tag "noindex, nofollow" env=REDIRECT_LITEFILE
+Header set Access-Control-Allow-Origin "*" env=REDIRECT_LITEFILE
+Header set Cross-Origin-Resource-Policy "cross-origin" env=REDIRECT_LITEFILE
+Header set Cache-Control "private, max-age=86400" env=REDIRECT_LITEFILE
+# Uploaded HTML runs in its own sandbox: it can never act as the signed-in user.
+<FilesMatch "{{active}}">
+Header set Content-Security-Policy "{{sandbox}}"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json image/svg+xml
+</IfModule>
+<IfModule lsapi_module>
+php_value upload_max_filesize 128M
+php_value post_max_size 130M
+</IfModule>
+<IfModule php_module>
+php_value upload_max_filesize 128M
+php_value post_max_size 130M
+</IfModule>

@@ -1,0 +1,18 @@
+#!/usr/bin/env php
+<?php
+// Command line: php bin/lite <command>. Run without arguments for the list.
+declare(strict_types=1);
+
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+require dirname(__DIR__) . '/core/bootstrap.php';
+ini_set('memory_limit', '512M');
+umask(0027);
+date_default_timezone_set('UTC');
+if (!Lite\App::installed()) {
+    fwrite(STDERR, 'No site config. Set LITE_SITE or create ' . LITE_ROOT . "/site/config.php (config/config.example.php)\n");
+    exit(1);
+}
+Lite\Auth::actAs(null);
+exit(Lite\Cli::main(array_slice($argv, 1)));

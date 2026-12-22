@@ -1,0 +1,25 @@
+<?php
+// 24x24 stroke icons (own drawings, simple shapes). Add one: 'name' => '<path d="..."/>'.
+return [
+    'home' => '<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z"/>',
+    'courses' => '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
+    'people' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+    'person' => '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+    'video' => '<rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="m15.5 11 5.5-3.5v9L15.5 13"/>',
+    'play' => '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/>',
+    'deck' => '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7.5 8.5h6M7.5 11.5h9"/>',
+    'file' => '<path d="M6 3h8l4.5 4.5V21H6zM14 3v5h4.5M9 13h6M9 16.5h6"/>',
+    'link' => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    'page' => '<path d="M5 4h14v16H5zM8.5 8.5h7M8.5 12h7M8.5 15.5h4"/>',
+    'news' => '<path d="M4 10v4h3l7 4.5v-13L7 10zM17.5 9a4 4 0 0 1 0 6M7.5 14l1 5h2.5l-1-3.5"/>',
+    'gear' => '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    'back' => '<path d="m14.5 5-7 7 7 7"/>', 'next' => '<path d="m9.5 5 7 7-7 7"/>',
+    'full' => '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    'plus' => '<path d="M12 5v14M5 12h14"/>', 'check' => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    'lock' => '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+    'copy' => '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+    'chat' => '<path d="M4 20l1.3-4.2A8 8 0 1 1 8.5 19zM9 10.5c.5 2.5 2 4 4.5 4.5"/>',
+    'edit' => '<path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/>', 'up' => '<path d="M12 19V5M6 11l6-6 6 6"/>', 'down' => '<path d="M12 5v14M6 13l6 6 6-6"/>',
+    'sheet' => '<path d="M4 4h16v16H4zM4 9.5h16M4 15h16M10 4v16"/>', 'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>',
+    'download' => '<path d="M12 4v11M7 11l5 5 5-5M4 20h16"/>', 'hidden' => '<path d="M4 4l16 16M9.5 5.5A9 9 0 0 1 21 12a12 12 0 0 1-2.5 3.5M6 8a12 12 0 0 0-3 4 9.5 9.5 0 0 0 13 5"/>',
+];

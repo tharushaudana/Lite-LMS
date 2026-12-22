@@ -1,0 +1,1 @@
+<span class="row">@if($x['online'])<span class="tag tag-live">@t('zoom.in_class')</span>@endif<span class="tag {{ ['present' => 'tag-good', 'late' => 'tag-warn', 'partial' => 'tag-warn', 'absent' => ''][$x['status']] }}">@t('zoom.is_' . $x['status'])</span></span>

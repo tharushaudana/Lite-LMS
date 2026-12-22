@@ -1,0 +1,75 @@
+<?php
+// Organisers see English; everything a student or guest sees is also in si.php.
+return [
+    'title' => 'Zoom', 'nav' => 'Classes', 'new' => 'New class', 'class' => 'Class', 'when' => 'When', 'share' => 'WhatsApp',
+    'len_m' => '{m} min', 'len_h' => '{h} h', 'len_hm' => '{h} h {m} min', 'minutes' => '{n} min', 'times' => '{n}×',
+    'upcoming' => 'Live and upcoming', 'past' => 'Past classes', 'none_upcoming' => 'No class is planned. Add one, and students see it on their home page.', 'none_past' => 'Classes appear here after they end.',
+    'online_now' => '{n} in class now', 'links_ready' => '{n} of {of} student links ready', 'present_of' => '{n} of {of} present', 'starting' => 'Starting now',
+    'state_scheduled' => 'Planned', 'state_soon' => 'Open to join', 'state_live' => 'Live', 'state_ended' => 'Ended', 'state_cancelled' => 'Cancelled',
+    'not_set' => 'The Zoom account is not connected yet. Add its credentials to config.php.', 'failed' => 'Zoom did not do that. {error}',
+
+    'title_label' => 'Class title', 'title_hint' => 'For example "Day 3: Controllers and wiring".', 'when_later' => 'Schedule for later', 'when_now' => 'Start now', 'starts' => 'Starts', 'length' => 'Length',
+    'notes' => 'Note for students', 'notes_hint' => 'Optional. Shown in the announcement and the WhatsApp message.', 'announce' => 'Post it in the course announcements', 'create' => 'Create class',
+    'past_time' => 'This time has already passed. Choose a later time, or "Start now".', 'bad_time' => 'Choose a date and time.', 'bad_length' => 'Choose a length.',
+    'created' => 'Class created. Send the message below to your students.', 'updated' => 'Class changed.', 'not_open' => 'This class is over or cancelled.',
+
+    'tab_invite' => 'Invite', 'tab_attendance' => 'Attendance', 'tab_recordings' => 'Recordings', 'tab_change' => 'Change',
+    'start' => 'Start in Zoom', 'start_hint' => 'Opens the meeting as host. In the Zoom web settings, turn off "Allow participants to rename themselves" so student IDs stay visible.',
+    'since' => 'since {time}', 'ran' => 'ran {from} to {to}', 'meeting' => 'meeting {id}', 'is_cancelled' => 'This class was cancelled. Its links no longer work.',
+    'for_students' => 'Message for students', 'for_students_help' => 'One link for the whole group. Each student signs in and gets their own Zoom link with their student ID and name. Students without access are stopped.',
+    'links_help' => 'Links are made by themselves when you create a class, add a student or give access back. Revoked students lose their link.', 'links_make' => 'Check links now', 'links_problem' => 'Problem',
+    'links_done' => 'All student links are ready.', 'links_more' => 'Working on it: {n} more links are being made in the background.', 'link' => 'Personal link', 'link_ready' => 'Ready', 'link_waiting' => 'Not made yet',
+    'opened' => 'Link opened', 'opened_last' => '{n}×, last {time}',
+    'guest_link' => 'Guest link', 'on' => 'on', 'off' => 'off', 'guest_help' => 'For people without an account. Anyone with this link types a name and joins under it. Guests are listed under Other participants, never as a student.',
+    'guest_count' => '{n} guest names entered so far.', 'guest_new' => 'New guest link', 'guest_on' => 'Turn on guest link', 'guest_off' => 'Turn off',
+    'ask_guest_new' => 'Make a new guest link? The old one stops working. Guests who already entered a name keep their place.', 'ask_guest_off' => 'Turn off the guest link? It stops working and every guest is removed from Zoom.',
+    'guest_new_done' => 'The new guest link is ready. An older one no longer works.', 'guest_off_done' => 'Guest link turned off. {n} guests removed.', 'guest' => 'Guest',
+    'cohosts' => 'Co-hosts', 'cohosts_help' => 'Each co-host has a private link. Send it to that person only. In the meeting, open Participants, choose the person, then "Make co-host".',
+    'cohosts_none' => 'No co-hosts yet. An administrator adds them in System, Settings.', 'cohosts_waiting' => 'Co-host links are being made.',
+
+    'change_news' => 'The announcement changes too. A new time is also announced.', 'end' => 'Mark as ended', 'end_hint' => 'Students can no longer join from here.', 'ask_end' => 'Mark this class as ended? Students can no longer join from here.', 'ended_done' => 'Class marked as ended.',
+    'cancel' => 'Cancel class', 'cancel_news' => 'Tell students in the course announcements', 'ask_cancel' => 'Cancel "{title}"? The Zoom meeting is deleted and all links stop working.', 'cancelled_done' => 'Class cancelled.',
+
+    'att_title' => 'Attendance', 'result' => 'Result', 'joined' => 'Joined', 'left' => 'Left', 'time_in' => 'In class', 'in_class' => 'In class now', 'stays' => '{n} visits',
+    'is_present' => 'Present', 'is_late' => 'Late', 'is_partial' => 'Partial', 'is_absent' => 'Absent', 'no_students' => 'No students in this course yet.',
+    'source_live' => 'Live from Zoom.', 'source_waiting' => 'Not final: Zoom sends its full report some minutes after the class.', 'source_report' => 'Final, from Zoom\'s report.',
+    'rules' => 'Present means at least {percent}% of the class. Late means joined more than {late} min after the start.',
+    'others' => 'Other participants', 'others_help' => 'The host, co-hosts, guests, and anybody who could not be matched to a student.', 'name_in_zoom' => 'Name in Zoom',
+    'report' => 'Load the report again', 'report_hint' => 'This happens by itself after the class.', 'report_done' => 'Attendance loaded from Zoom.', 'report_part' => 'Loaded, but one part is still missing in Zoom. It is tried again by itself.', 'report_none' => 'Zoom has no report yet. It appears some minutes after the class ends.',
+
+    'recording' => 'Recording', 'recordings' => 'Class recordings', 'recordings_all' => 'All recordings', 'publish' => 'Publish', 'unpublish' => 'Unpublish', 'rec_published' => 'Published', 'rec_draft' => 'Not published',
+    'publish_done' => 'Recording published. Students see it on the course page.', 'unpublish_done' => 'Recording unpublished. Students no longer see it.', 'views' => '{n} views',
+    'rec_help' => 'Students see a recording only after you publish it, and only while they have access to the course. They cannot download it.',
+    'rec_waiting' => 'No recording yet. If the class was recorded to the Zoom cloud, it appears here by itself, usually within 2 hours.', 'rec_find' => 'Look for recordings now', 'rec_found' => 'The recording is here.', 'rec_none' => 'Zoom has no finished recording of this class yet.',
+    'rec_empty' => 'No recordings yet. They appear here after a class was recorded.', 'rec_not_ready' => 'This recording is not available yet.', 'player_hint' => 'Use the full screen button in the player for a bigger picture.',
+    'player_practice' => 'Practice mode: the recording plays here when the site is connected to Zoom.', 'todo_publish' => 'Recording to check and publish: {title}, {course}',
+    'download' => 'Download', 'files_none' => 'Zoom has no files for this recording. It may have been deleted there.', 'files_help' => 'Only administrators can download. The file comes straight from Zoom, and each link works for a short time.', 'file_gone' => 'That file is no longer in Zoom.',
+    'file_mp4' => 'Video', 'file_m4a' => 'Sound only', 'file_chat' => 'Chat', 'file_transcript' => 'Transcript',
+
+    'join_ended' => 'This class has ended.', 'join_cancelled' => 'This class was cancelled.', 'join_error' => 'We could not open Zoom right now. Wait a moment and try again.', 'again' => 'Try again', 'to_course' => 'Go to the course', 'to_class' => 'Go to the class',
+    'opens' => 'You can join from {when}.', 'opens_help' => 'Leave this page open. It changes by itself when it is time.',
+    'guest_title' => 'Join the class', 'guest_name' => 'Your name', 'guest_name_help' => 'Zoom shows you under this name.', 'guest_howto' => 'The Zoom app opens if you have it. Without it, you can join in the browser. If the class has not started, wait in Zoom until the host starts it.',
+    'guest_invalid' => 'This link does not work any more. Ask the class organiser for a new one.', 'guest_bad_name' => 'Enter your name.', 'guest_full' => 'This class cannot take more guests.', 'guest_wait' => 'Too many tries. Wait a while and try again.',
+
+    'news_new' => 'Zoom class: {title}, {when}', 'news_moved' => 'New time: {title}, {when}', 'news_cancelled' => 'Cancelled: {title}, {when}',
+    'news_help' => 'When the class starts, open it here or press Join class on your home page. You go to your own Zoom link, and Zoom shows your name with your student ID. Do not share your link.',
+    'news_cancelled_help' => 'This class is cancelled. We will let you know the new time.',
+    'wa_class' => "📢 {course}\n🎓 {title}\n📅 {when}\n⏱️ {length}{notes}\n\n{help}\n\n👉 {link}",
+    'wa_class_help' => "Tap the link below to join. Sign in if you are asked, and you go straight to your own Zoom link, with your student ID shown in Zoom.\n⏰ Please tap the link 10 to 15 minutes before the class, then wait in Zoom until it begins.",
+    'wa_guest_help' => 'Tap the link below, enter your name, and you go straight to the Zoom class. Zoom shows the name you enter.',
+    'wa_cohost' => "Hi {name}, this is your personal co-host link for:\n📢 {course}\n🎓 {title}\n📅 {when}\n\nPlease do not share this link. The host makes you co-host when you join.\n\n👉 {link}",
+
+    'set_join' => 'Students can join from (minutes before the start)', 'set_join_hint' => 'The Join button and the bar on top appear at this time.',
+    'set_late' => 'Late after (minutes)', 'set_late_hint' => 'Counted from the planned start, or from the real start if the class began later.',
+    'set_present' => 'Present from (% of the class)', 'set_present_hint' => 'Less than this is shown as Partial.',
+    'set_cohosts' => 'Co-hosts', 'set_cohosts_hint' => 'One per line: email, then the name for Zoom. Each gets a private link for every class.',
+    'set_guest' => 'New classes have a guest link', 'set_guest_max' => 'Most guests in one class', 'set_announce' => 'Tick "Post in announcements" for new classes',
+    'mode' => 'Mode', 'mode_live' => 'Connected to Zoom', 'credentials' => 'Zoom credentials', 'webhook_secret' => 'Webhook secret', 'set' => 'Set', 'not_set_short' => 'Not set', 'not_needed' => 'Not needed',
+    'webhook_help' => 'Event address for the Zoom app (meeting started and ended, participant joined and left):',
+
+    'practice' => 'Practice mode', 'practice_note' => 'Practice mode: nothing is sent to Zoom. Links lead to a practice page, and attendance after the class is made up.',
+    'practice_join' => 'On the real site, Zoom would open now and you would be in the class.', 'practice_host' => 'On the real site, Zoom would open now with you as the host. Here you can let the class start and end to see what happens.',
+    'practice_file' => 'On the real site, the download would start now.', 'practice_start' => 'Start the practice class', 'practice_end' => 'End the practice class', 'practice_imported' => 'This class came from the old site. Create a new class to practise.',
+
+    'log.create' => 'Class created', 'log.cancel' => 'Class cancelled', 'log.publish' => 'Recording published', 'log.unpublish' => 'Recording unpublished', 'log.download' => 'Recording downloaded',
+];

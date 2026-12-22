@@ -1,0 +1,11 @@
+/* Zoom classes */
+.zoom-row{flex-wrap:nowrap}.zoom-row>.row{flex:none;padding:.5rem 0}
+.zoom-at{flex:0 0 5.5rem}.item .zoom-at b{font-size:1.2rem;line-height:1.2}.item .zoom-at span{display:block}
+.next .zoom-title{font-size:1.3rem;font-weight:650;margin-top:.6rem;letter-spacing:0}.next .zoom-title+p{margin-top:.1rem;font-size:.95rem}
+.zoom-hint{flex:1 1 16rem;max-width:34rem}.zoom-n{font-size:1.5rem;line-height:1.2}.zoom-notes{white-space:pre-line}
+.zoom-pair{display:grid;gap:1.15rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.zoom-more.stack{padding-top:1.5rem}.zoom-more{border-top:1px solid var(--line);margin-top:2rem}.zoom-more>details{border-bottom:1px solid var(--line);padding:.5rem 0}.zoom-more>details[open]{padding-bottom:1.5rem}
+.zoom-player{position:relative;aspect-ratio:16/10;background:#000;border-radius:var(--r);overflow:hidden}
+.zoom-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.zoom-strip{position:absolute;inset:0 0 auto;height:72px;background:#0f1419} /* covers "Copy link" and "Sign in" of Zoom's page */
+@media(max-width:46rem){.zoom-row{flex-wrap:wrap}.zoom-row>.item{flex:1 0 100%}.zoom-row>.row{padding:0 .5rem .85rem}.zoom-player{aspect-ratio:auto;height:78dvh}}
