@@ -23,6 +23,10 @@ then a copied template. Copied templates do not get later fixes: compare them wi
 - **Student numbers:** `'student_id' => 'AB{yy}-{n:4}'` gives AB26-0001. The number never restarts and is never reused.
 - **Phone numbers:** `'phone' => ['country' => '94', 'national' => '7\d{8}']`; other countries with `'international' => true`.
 
+- **Footer:** `'footer' => ['owner' => ..., 'about' => ..., 'links' => ['Group' => ['Name' => address]], 'small' => ['Name' => address]]`.
+  An address is a page of this site (`/account`) or a full link. Up to 4 groups look best. For more languages use a key as the
+  text (`'footer.help'`) and put the words in `lang/*.php`. Pages without a menu show only the last line.
+
 ## With a coding agent
 Keep the site folder in your own private Git repo with an `AGENTS.md` that says where the core is, for example:
 

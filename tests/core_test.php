@@ -133,6 +133,10 @@ $r = call('POST', "/students/{$n3['id']}", ['do' => 'give', 'course' => (string)
 check('row action returns to the same list', $r->headers['Location'] === '/lms/students?seen=never' && Access::canOpen(Users::find($n3["id"]), (int)$c1["id"]));
 check('no course chosen: nothing changes', call('POST', "/students/{$n3['id']}", ['do' => 'revoke'] + $back)->headers['Location'] === "/lms/students/{$n3['id']}" && Access::canOpen(Users::find($n3["id"]), (int)$c1["id"]));
 check('list address stays on this site', call('POST', "/students/{$n3['id']}", ['do' => 'delete', 'confirm_word' => 'DELETE', 'back' => 'list', 'query' => '//evil.example'])->headers['Location'] === '/lms/students' && Users::find($n3['id']) === null);
+$body = call('GET', '/students?q=x')->body;
+check('footer links', str_contains($body, '<a href="/lms/account">Me</a>') && str_contains($body, '<a href="https://example.com/a" target="_blank" rel="noopener">Out</a>')
+    && str_contains($body, 'Test &amp; Co') && !str_contains($body, 'javascript:'));
+check('language stays on this site', call('POST', '/language', ['lang' => 'en', 'to' => '//evil.example'])->headers['Location'] === '/lms/' && call('POST', '/language', ['lang' => 'en', 'to' => '/students?q=x'])->headers['Location'] === '/lms/students?q=x');
 check('staff are not students', call('POST', "/students/{$admin['id']}", ['do' => 'delete', 'confirm_word' => 'DELETE'])->status === 404);
 check('list with search', str_contains(call('GET', '/students?q=' . urlencode($a['name']))->body, $a['student_id']) && $GLOBALS['t_queries'] <= 10);
 check('like wildcards are text', !str_contains(call('GET', '/students?q=%25')->body, $a['student_id']));

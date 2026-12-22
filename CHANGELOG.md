@@ -10,6 +10,7 @@
   action you are back in the same filtered list.
 - New confirm dialog with a title, the course to choose when there are several, and a clear main button. Buttons can carry their
   own question (`data-confirm`, `data-title`, `data-pick` ...), so one form can serve a whole table.
+- New footer: about text, groups of links, small links and the languages, all from `footer` in the site config.
 - `tools/shoot.mjs --do "<js>"` runs a click before the screenshot.
 
 ## 1.0.0 (2026-12-22, preview)

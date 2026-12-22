@@ -14,7 +14,7 @@ require_once dirname(__DIR__) . '/core/bootstrap.php';
 function site(array $cfg = []): void
 {
     $d = $GLOBALS['t_dir'];
-    $cfg += ['name' => 'Test', 'url' => 'https://learn.example.com/lms', 'data' => "$d/data", 'debug' => true, 'langs' => ['en' => 'English', 'si' => 'S'],
+    $cfg += ['name' => 'Test', 'footer' => ['owner' => 'Test & Co', 'links' => ['Help' => ['Me' => '/account', 'Out' => 'https://example.com/a', 'Bad' => 'javascript:alert(1)']]], 'url' => 'https://learn.example.com/lms', 'data' => "$d/data", 'debug' => true, 'langs' => ['en' => 'English', 'si' => 'S'],
         'timezone' => 'Asia/Colombo', 'student_id' => 'T{yy}-{n:4}', 'phone' => ['country' => '94', 'national' => '7\d{8}', 'international' => false]];
     file_put_contents("$d/site/config.php", '<?php return ' . var_export($cfg, true) . ';');
     foreach (['cache', 'log', 'media', 'tickets', 'banner', 'backup'] as $x) {

@@ -17,6 +17,7 @@ return [
     'student_id' => 'S{yy}-{n:4}',
     'phone' => ['country' => '', 'national' => '', 'international' => true],
     'contact' => '',                  // shown when a student forgot the password
+    'footer' => [],                   // owner, about, links, small: see docs/customising.md
     'slow_ms' => 300,
     'upload_mb' => 64,
     'plugins' => [],

@@ -21,7 +21,7 @@ $counts = \Lite\Auth::isStaff() ? \Lite\App::filter('nav.counts', []) : [];
 @include('partials/flash')
 {!! $body !!}
 </main>
-<footer class="foot">{{ \Lite\App::cfg('name') }}</footer>
+@include('partials/footer', ['slim' => false, 'to' => $opt['back'] ?? substr((string)($_SERVER['REQUEST_URI'] ?? '/'), strlen(\Lite\App::basePath()))])
 <nav class="tabbar" aria-label="@t('nav.main')">
 @foreach($nav as $n)@if($n['mobile'])
   <a href="{{ url($n['path']) }}"{!! $opt['nav'] === $n['key'] ? ' aria-current="page"' : '' !!}>@icon($n['icon'])@t($n['label'])@if(!empty($counts[$n['key']]))<span class="count">{{ $counts[$n['key']] }}</span>@endif</a>

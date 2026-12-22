@@ -16,6 +16,12 @@ return [
     'student_id' => 'EX{yy}-{n:4}',                // EX26-0001
     'phone' => ['country' => '94', 'national' => '7\d{8}', 'international' => false],
     'contact' => 'Message your class organiser on WhatsApp.',
+    'footer' => [
+        'owner' => 'Example Classes Ltd',
+        'about' => 'Evening classes for school students.',
+        'links' => ['Help' => ['WhatsApp' => 'https://wa.me/94770000000', 'My account' => '/account'], 'About us' => ['Website' => 'https://example.com']],
+        'small' => ['Privacy' => 'https://example.com/privacy'],
+    ],
     'plugins' => [
         'registration' => ['courses' => ['MATH-10']],
         // 'zoom' => ['mode' => 'live', 'account_id' => '', 'client_id' => '', 'client_secret' => '', 'webhook_secret' => '', 'host_email' => ''],

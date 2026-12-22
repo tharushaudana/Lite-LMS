@@ -6,8 +6,5 @@
 @include('partials/flash')
 {!! $body !!}
 </main>
-@if(count(\Lite\App::cfg('langs')) > 1)
-<form class="foot row" method="post" action="{{ url('/language') }}">@csrf<input type="hidden" name="to" value="{{ $opt['back'] ?? '/login' }}">
-<span class="grow"></span>@foreach(\Lite\App::cfg('langs') as $k => $n)<button class="link" name="lang" value="{{ $k }}" lang="{{ $k }}">{{ $n }}</button>@endforeach<span class="grow"></span></form>
-@endif
+@include('partials/footer', ['slim' => true, 'to' => $opt['back'] ?? '/login'])
 </body></html>
