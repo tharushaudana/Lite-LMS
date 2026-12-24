@@ -46,6 +46,7 @@ final class Tasks
             self::each(null, static fn() => Recordings::find(5));
         }
         // 4. Links that a lost job or a changed setting left behind.
+        Audience::refreshAll();
         Links::repair();
         $db->run('DELETE FROM zoom_event WHERE at < ?', [$now - 604800]);
     }

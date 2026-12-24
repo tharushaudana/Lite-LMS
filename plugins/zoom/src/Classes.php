@@ -47,7 +47,7 @@ final class Classes
 
     // ---- changes ---------------------------------------------------------------------------------------------------
 
-    /** @param array{title:string,notes:string,starts_at:int,minutes:int} $d */
+    /** @param array $d title, notes, starts_at, minutes and, from Audience::read(), audience and audience_label */
     public static function create(array $course, array $d, bool $announce): array
     {
         $api = Zoom::api();
@@ -61,6 +61,7 @@ final class Classes
             throw $e;
         }
         $k = self::find($id);
+        $k['audience'] === '' || Audience::refresh($k['audience']);
         if ($announce) {
             App::db()->update('zoom_class', ['announcement_id' => self::announce($k, 'new')], ['id' => $id]);
         }
@@ -70,12 +71,16 @@ final class Classes
         return $k;
     }
 
-    /** @param array{title:string,notes:string,starts_at:int,minutes:int} $d */
+    /** @param array $d as for create() */
     public static function update(array $k, array $d): void
     {
         Zoom::api($k)->update($k['meeting_id'], self::meeting($k['code'], $d));
         App::db()->update('zoom_class', $d + ['updated_at' => time()], ['id' => $k['id']]);
         $new = $d + $k;
+        if ($new['audience'] !== $k['audience']) {
+            $new['audience'] === '' || Audience::refresh($new['audience']);
+            Links::later((int)$k['id']);
+        }
         if ($k['announcement_id']) {
             App::db()->update('announcements', ['title' => self::newsTitle($new, 'new'), 'body' => self::newsBody($new, 'new'), 'updated_at' => time()], ['id' => $k['announcement_id']]);
             if ($k['starts_at'] !== $d['starts_at']) {

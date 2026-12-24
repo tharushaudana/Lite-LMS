@@ -7,7 +7,7 @@ use Lite\{App, DB, Jobs, Log, Users};
 
 /**
  * Personal Zoom links. work() compares what Zoom should have with what it has and repairs the difference, so it can run
- * any number of times: new students get a link, revoked students lose it, renamed students get a new one.
+ * any number of times: new students get a link, students who are revoked or not on the class list lose it, renamed students get a new one.
  */
 final class Links
 {
@@ -91,9 +91,9 @@ final class Links
     private static function todo(array $k): array
     {
         $out = ['cancel' => [], 'approve' => [], 'make' => [], 'rename' => []];
-        foreach (App::db()->all("SELECT u.id, u.student_id, u.name, e.status = 'active' AND u.status = 'active' AS allowed, r.id AS reg, r.registrant_id, r.join_url, r.name AS sent,
-                r.status, r.rev FROM enrolments e JOIN users u ON u.id = e.user_id LEFT JOIN zoom_reg r ON r.class_id = ? AND r.user_id = u.id
-                WHERE e.course_id = ? AND u.role = 'student' ORDER BY u.id", [$k['id'], $k['course_id']]) as $u) {
+        foreach (App::db()->all("SELECT u.id, u.student_id, u.name, e.status = 'active' AND u.status = 'active' AND " . Audience::ON_LIST . " AS allowed, r.id AS reg, r.registrant_id, r.join_url, r.name AS sent,
+                r.status, r.rev FROM zoom_class k JOIN enrolments e ON e.course_id = k.course_id JOIN users u ON u.id = e.user_id LEFT JOIN zoom_reg r ON r.class_id = k.id AND r.user_id = u.id
+                WHERE k.id = ? AND u.role = 'student' ORDER BY u.id", [$k['id']]) as $u) {
             $has = $u['reg'] !== null && Zoom::usable($u['join_url']);
             if (!$u['allowed']) {
                 $has && $u['status'] === 'active' && $out['cancel'][] = $u;
@@ -158,7 +158,7 @@ final class Links
         $db = App::db();
         $ids = $db->col("SELECT DISTINCT k.id FROM zoom_class k JOIN enrolments e ON e.course_id = k.course_id JOIN users u ON u.id = e.user_id AND u.role = 'student'
             LEFT JOIN zoom_reg r ON r.class_id = k.id AND r.user_id = u.id WHERE k.status IN ('scheduled', 'live') AND k.links_next <= ?
-            AND (e.status = 'active' AND u.status = 'active') <> (COALESCE(r.status, '') = 'active')", [time()]);
+            AND (e.status = 'active' AND u.status = 'active' AND " . Audience::ON_LIST . ") <> (COALESCE(r.status, '') = 'active')", [time()]);
         $have = [];
         foreach ($db->all("SELECT k.id, h.email FROM zoom_class k LEFT JOIN zoom_cohost h ON h.class_id = k.id AND h.status = 'active'
                 WHERE k.status IN ('scheduled', 'live') AND k.links_next <= ?", [time()]) as $r) {

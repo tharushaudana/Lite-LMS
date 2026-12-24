@@ -19,6 +19,7 @@ return [
     'for_students' => 'Message for students', 'for_students_help' => 'One link for the whole group. Each student signs in and gets their own Zoom link with their student ID and name. Students without access are stopped.',
     'links_help' => 'Links are made by themselves when you create a class, add a student or give access back. Revoked students lose their link.', 'links_make' => 'Check links now', 'links_problem' => 'Problem',
     'links_done' => 'All student links are ready.', 'links_more' => 'Working on it: {n} more links are being made in the background.', 'link' => 'Personal link', 'link_ready' => 'Ready', 'link_waiting' => 'Not made yet',
+    'not_listed' => 'Not on the list', 'links_listed' => 'This class is only for: {list}.', 'bad_audience' => 'Choose who can join.',
     'opened' => 'Link opened', 'opened_last' => '{n}×, last {time}',
     'guest_link' => 'Guest link', 'on' => 'on', 'off' => 'off', 'guest_help' => 'For people without an account. Anyone with this link types a name and joins under it. Guests are listed under Other participants, never as a student.',
     'guest_count' => '{n} guest names entered so far.', 'guest_new' => 'New guest link', 'guest_on' => 'Turn on guest link', 'guest_off' => 'Turn off',
@@ -46,7 +47,7 @@ return [
     'download' => 'Download', 'files_none' => 'Zoom has no files for this recording. It may have been deleted there.', 'files_help' => 'Only administrators can download. The file comes straight from Zoom, and each link works for a short time.', 'file_gone' => 'That file is no longer in Zoom.',
     'file_mp4' => 'Video', 'file_m4a' => 'Sound only', 'file_chat' => 'Chat', 'file_transcript' => 'Transcript',
 
-    'join_ended' => 'This class has ended.', 'join_cancelled' => 'This class was cancelled.', 'join_error' => 'We could not open Zoom right now. Wait a moment and try again.', 'again' => 'Try again', 'to_course' => 'Go to the course', 'to_class' => 'Go to the class',
+    'join_ended' => 'This class has ended.', 'join_cancelled' => 'This class was cancelled.', 'join_not_listed' => 'This class is only for some students, and you are not on the list yet. Ask your class organiser.', 'join_error' => 'We could not open Zoom right now. Wait a moment and try again.', 'again' => 'Try again', 'to_course' => 'Go to the course', 'to_class' => 'Go to the class',
     'opens' => 'You can join from {when}.', 'opens_help' => 'Leave this page open. It changes by itself when it is time.',
     'guest_title' => 'Join the class', 'guest_name' => 'Your name', 'guest_name_help' => 'Zoom shows you under this name.', 'guest_howto' => 'The Zoom app opens if you have it. Without it, you can join in the browser. If the class has not started, wait in Zoom until the host starts it.',
     'guest_invalid' => 'This link does not work any more. Ask the class organiser for a new one.', 'guest_bad_name' => 'Enter your name.', 'guest_full' => 'This class cannot take more guests.', 'guest_wait' => 'Too many tries. Wait a while and try again.',

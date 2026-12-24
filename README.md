@@ -19,6 +19,7 @@ database server.
 - **Sign-up form:** requests that an organiser approves, with a ready WhatsApp message (`registration` plugin).
 - **Live classes:** Zoom meetings with a personal link per student, guest link, attendance and recordings (`zoom` plugin). Its
   practice mode works without a Zoom account.
+- **Payments:** tick who paid for a class day, with an optional slip; a class can be for those students only (`payments` plugin).
 - **Spreadsheet:** students and attendance in a Google Sheet, every night or on a button (`google-sheets` plugin).
 - **English and Sinhala**, light and dark, made for phones first.
 - **Moodle import:** users, courses, files and announcements; Moodle is only read.

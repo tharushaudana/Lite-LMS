@@ -56,6 +56,10 @@ return [
 | `feed` | filter | list, user, course ids | "Latest" on home: `['icon','at','title','course_id','path']` |
 | `nav.counts` | filter | array | Badges: `$c['students'] += 2`, tabs: `$c['tab.<key>']` |
 | `attendance.table` | filter | `['classes' => [], 'marks' => []]`, course id | Attendance for exports: classes = list of `['id','at','title']`, marks = `[user id][class id] => 'present', 'late', 'partial', 'absent' or 'none' (was not in the course yet)` |
+| `slot:zoom.fields` | slot | `courses` (id => code), `class` or null, `post` | "Who can join" in the class form: a field named `who`. Values other than `all` go to `zoom.audience` |
+| `zoom.audience` | filter | null, value of `who`, course, request | Return `['audience' => 'mykey:12', 'audience_label' => 'Paid for Sat']` or `['error' => text]`. Nobody answers = the class is not saved |
+| `zoom.invited` | filter | null, audience key | Ids of the students on that list. Call `LitePlugin\Zoom\Audience::refresh($key)` when it changes |
+| `zoom.not_listed` | filter | text, class | What a student who is not on the list reads |
 | `csp` | filter | array | Add sources: `$c['frame-src'][] = 'https://player.example.com'`. Never add to `script-src` |
 | `user.created`, `user.updated`, `user.deleting` | event | user | |
 | `access.changed` | event | user, course, new status, old status or null | `active` or `revoked` |

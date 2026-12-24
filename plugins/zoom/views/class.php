@@ -5,6 +5,7 @@
 @else<span class="next-time num">{{ when($k['starts_at'], 'g:i') }}<small>{{ when($k['starts_at'], 'A') }}</small></span><span class="next-day">{{ day_label((int)$k['starts_at']) }}</span>@endif</div>
 <h1 class="zoom-title">{{ $k['title'] }}</h1>
 <p class="muted small"><a href="{{ url('/courses/' . $k['course_id']) }}">{{ $k['code'] }}</a>, {{ \LitePlugin\Zoom\Classes::length((int)$k['minutes']) }}@if($k['status'] === 'ended' && $k['started_at']), @t('zoom.ran', ['from' => when($k['started_at'], 'time'), 'to' => when($k['ended_at'], 'time')])@endif, @t('zoom.meeting', ['id' => trim(chunk_split($k['meeting_id'], 3, ' '))]) @if($state !== 'live' && $state !== 'scheduled')@include('zoom::tag', ['state' => $state])@endif</p>
+@if($k['audience_label'] !== '')<p class="zoom-for"><span class="tag">{{ $k['audience_label'] }}</span></p>@endif
 @if($open)<div class="row"><form method="post" action="{{ url('/zoom/' . $k['id']) }}" target="_blank">@csrf<button class="btn btn-lg" name="do" value="start">@icon('video')@t('zoom.start')</button></form><span class="muted small zoom-hint">@t('zoom.start_hint')</span></div>@endif
 </section>
 @if($practice)<p class="note note-warn">@t('zoom.practice_note')</p>@endif
@@ -14,6 +15,7 @@
 @elseif($tab === 'recordings')@include('zoom::class-recordings', ['k' => $k, 'recs' => $recs])
 @elseif($tab === 'change')
 <form class="form" method="post" action="{{ url("/zoom/{$k['id']}/edit") }}">@csrf@include('zoom::fields', ['d' => $k, 'new' => false])
+@slot('zoom.fields', ['courses' => [$k['course_id'] => $k['code']], 'class' => $k, 'post' => []])
 @if($k['announcement_id'])<p class="muted small">@t('zoom.change_news')</p>@endif<button class="btn">@t('form.save')</button></form>
 <div class="zoom-more stack">
 @if($k['starts_at'] < time())<form class="row" method="post" action="{{ url('/zoom/' . $k['id']) }}" data-confirm="@t('zoom.ask_end')" data-yes="@t('zoom.end')">@csrf<button class="btn btn-quiet" name="do" value="end">@t('zoom.end')</button><span class="muted small">@t('zoom.end_hint')</span></form>@endif

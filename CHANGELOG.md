@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- New plugin `payments`: an administrator adds the next class date of a course and ticks who paid, on a phone too, with an optional slip.
+- Zoom classes can be for some students only ("Who can join"). Only they get a link; others see why and do not count as absent. Any plugin
+  can offer such a list: `zoom.fields`, `zoom.audience`, `zoom.invited`, `zoom.not_listed` in docs/plugins.md.
 - More room between lines of text: one spacing scale (`--s1` to `--s6`) for the core and the plugins, taller lines, larger list and
   table rows, clear gaps after headings, labels and tabs. `--gap` is gone: use the scale in your own CSS.
 - Phones: filters in two columns, the tick box beside the student's name, class buttons no longer run off the screen.

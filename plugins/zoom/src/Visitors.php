@@ -19,6 +19,9 @@ final class Visitors
         if (Auth::isStaff()) {
             return Response::redirect("/zoom/{$k['id']}");
         }
+        if (Classes::isOpen($k) && !Audience::invited($k, (int)Auth::user()['id'])) {
+            return self::state($k, 'not_listed', 403);
+        }
         if (!Classes::canJoin($k)) {
             return self::state($k);
         }

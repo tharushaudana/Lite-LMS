@@ -18,9 +18,10 @@ final class Pages
         $and = $course ? ' AND k.course_id = ?' : '';
         $p = $course ? [$course] : [];
         $page = max(1, $r->int('page', 1));
+        $list = Audience::ON_LIST;
         $open = $db->all("SELECT k.*, c.code, c.title AS course,
-                (SELECT COUNT(*) FROM zoom_reg r JOIN enrolments e ON e.user_id = r.user_id AND e.course_id = k.course_id AND e.status = 'active' WHERE r.class_id = k.id AND r.status = 'active') AS links,
-                (SELECT COUNT(*) FROM enrolments e JOIN users u ON u.id = e.user_id AND u.status = 'active' AND u.role = 'student' WHERE e.course_id = k.course_id AND e.status = 'active') AS students,
+                (SELECT COUNT(*) FROM zoom_reg r JOIN enrolments e ON e.user_id = r.user_id AND e.course_id = k.course_id AND e.status = 'active' WHERE r.class_id = k.id AND r.status = 'active' AND $list) AS links,
+                (SELECT COUNT(*) FROM enrolments e JOIN users u ON u.id = e.user_id AND u.status = 'active' AND u.role = 'student' WHERE e.course_id = k.course_id AND e.status = 'active' AND $list) AS students,
                 (SELECT COUNT(DISTINCT s.user_id) FROM zoom_session s WHERE s.class_id = k.id AND s.source = 'webhook' AND s.left_at = 0) AS online
             FROM zoom_class k JOIN courses c ON c.id = k.course_id WHERE k.status IN ('live', 'scheduled')$and ORDER BY k.status <> 'live', k.starts_at", $p);
         $past = $db->all('SELECT k.*, c.code, (SELECT COUNT(*) FROM zoom_rec r WHERE r.class_id = k.id) AS recs, (SELECT COUNT(*) FROM zoom_rec r WHERE r.class_id = k.id AND r.published_at > 0) AS published
@@ -42,13 +43,13 @@ final class Pages
 
     public static function create(Request $r): Response
     {
-        return self::form(['course' => $r->int('course'), 'when' => 'later', 'title' => '', 'notes' => '', 'starts_at' => (int)(ceil((time() + 900) / 1800) * 1800), 'minutes' => 120,
+        return self::form($r, ['course' => $r->int('course'), 'when' => 'later', 'title' => '', 'notes' => '', 'starts_at' => (int)(ceil((time() + 900) / 1800) * 1800), 'minutes' => 120,
             'announce' => (bool)App::setting('zoom.announce')]);
     }
 
-    private static function form(array $d, string $error = ''): Response
+    private static function form(Request $r, array $d, string $error = ''): Response
     {
-        $res = View::page('zoom::new', ['d' => $d, 'error' => $error, 'courses' => self::courses(), 'ready' => Zoom::ready()], ['title' => t('zoom.new'), 'nav' => 'zoom']);
+        $res = View::page('zoom::new', ['d' => $d, 'error' => $error, 'courses' => self::courses(), 'ready' => Zoom::ready(), 'post' => $r->post], ['title' => t('zoom.new'), 'nav' => 'zoom']);
         $res->status = $error === '' ? 200 : 422;
         return $res;
     }
@@ -77,13 +78,16 @@ final class Pages
         } elseif ($error === '' && $d['starts_at'] < time() - 300) {
             $error = t('zoom.past_time');
         }
+        if ($error === '') {
+            [$who, $error] = Audience::read($r, $c);
+        }
         if ($error !== '') {
-            return self::form($keep, $error);
+            return self::form($r, $keep, $error);
         }
         try {
-            $k = Classes::create($c, $d, $keep['announce']);
+            $k = Classes::create($c, $d + $who, $keep['announce']);
         } catch (ZoomError $e) {
-            return self::form($keep, t('zoom.failed', ['error' => $e->getMessage()]));
+            return self::form($r, $keep, t('zoom.failed', ['error' => $e->getMessage()]));
         }
         return Response::redirect("/zoom/{$k['id']}", t('zoom.created'));
     }
@@ -96,8 +100,11 @@ final class Pages
         if (!Classes::isOpen($k)) {
             return Response::redirect($back, t('zoom.not_open'), 'bad');
         }
+        if ($error === '') {
+            [$who, $error] = Audience::read($r, ['id' => $k['course_id'], 'code' => $k['code'], 'title' => $k['course']]);
+        }
         try {
-            $error === '' && Classes::update($k, $d);
+            $error === '' && Classes::update($k, $d + $who);
         } catch (ZoomError $e) {
             $error = t('zoom.failed', ['error' => $e->getMessage()]);
         }
@@ -116,8 +123,9 @@ final class Pages
         $data = match ($tab) {
             'invite' => ['guests' => (int)$db->val('SELECT COUNT(*) FROM zoom_guest WHERE class_id = ?', [$k['id']]),
                 'cohosts' => $db->all("SELECT * FROM zoom_cohost WHERE class_id = ? AND status = 'active' ORDER BY id", [$k['id']]), 'wanted' => Links::wantedCohosts(),
-                'links' => $db->all("SELECT u.id, u.student_id, u.name, e.status AS access, r.status, r.clicks, r.last_click FROM enrolments e JOIN users u ON u.id = e.user_id AND u.role = 'student'
-                    LEFT JOIN zoom_reg r ON r.class_id = ? AND r.user_id = u.id WHERE e.course_id = ? ORDER BY u.student_id, u.name", [$k['id'], $k['course_id']])],
+                'links' => $db->all("SELECT u.id, u.student_id, u.name, e.status AS access, " . Audience::ON_LIST . " AS listed, r.status, r.clicks, r.last_click
+                    FROM zoom_class k JOIN enrolments e ON e.course_id = k.course_id JOIN users u ON u.id = e.user_id AND u.role = 'student'
+                    LEFT JOIN zoom_reg r ON r.class_id = k.id AND r.user_id = u.id WHERE k.id = ? ORDER BY listed DESC, u.student_id, u.name", [$k['id']])],
             'attendance' => ['a' => Attendance::table($k)],
             'recordings' => ['recs' => $db->all('SELECT * FROM zoom_rec WHERE class_id = ? ORDER BY started_at', [$k['id']])],
             default => [],

@@ -8,7 +8,7 @@
 @if(!$open)<p class="empty">@t('zoom.none_upcoming')</p>@else
 <ul class="items">@foreach($open as $k)@php $state = \LitePlugin\Zoom\Classes::state($k); $msg = \LitePlugin\Zoom\Classes::studentMessage($k); @endphp
 <li class="row zoom-row"><a class="item grow" href="{{ url('/zoom/' . $k['id']) }}"><span class="zoom-at num"><b>{{ when($k['starts_at'], 'time') }}</b><span class="muted small">{{ day_label((int)$k['starts_at']) }}</span></span>
-<span class="grow"><b>{{ $k['title'] }}</b><span class="muted small">{{ $k['code'] }}, {{ \LitePlugin\Zoom\Classes::length((int)$k['minutes']) }}, @if($k['status'] === 'live')@t('zoom.online_now', ['n' => $k['online']])@else@t('zoom.links_ready', ['n' => $k['links'], 'of' => $k['students']])@endif</span></span></a>
+<span class="grow"><b>{{ $k['title'] }}</b><span class="muted small">{{ $k['code'] }}, {{ \LitePlugin\Zoom\Classes::length((int)$k['minutes']) }}, @if($k['audience_label'] !== ''){{ $k['audience_label'] }}, @endif @if($k['status'] === 'live')@t('zoom.online_now', ['n' => $k['online']])@else@t('zoom.links_ready', ['n' => $k['links'], 'of' => $k['students']])@endif</span></span></a>
 <span class="row">@if($state !== 'scheduled')@include('zoom::tag', ['state' => $state])@endif<button type="button" class="btn btn-quiet btn-s" data-copy-text="{{ $msg }}" data-done="@t('form.copied')">@icon('copy')@t('students.copy')</button><a class="btn btn-wa btn-s" href="{{ \Lite\WhatsApp::link(null, $msg) }}" target="_blank" rel="noopener nofollow">@icon('chat')@t('zoom.share')</a></span></li>
 @endforeach</ul>@endif</section>
 <section><h2>@t('zoom.past')</h2>

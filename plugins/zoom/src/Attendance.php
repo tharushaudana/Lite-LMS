@@ -178,6 +178,12 @@ final class Attendance
         return array_map(static fn($x) => isset($x['report']) ? [...$x['report'], ...self::merge($x['report'], $x['webhook'] ?? [])] : $x['webhook'], $all);
     }
 
+    /** Could this student have come? Not when they joined the course after the class or were not on its list: then they are not absent. */
+    private static function expected(array $k, array $u, array $lists): bool
+    {
+        return $u['since'] <= self::span($k)[1] && (!isset($lists[$k['id']]) || isset($lists[$k['id']][$u['id']]));
+    }
+
     /** Students of the courses. Somebody who joined the course after a class is not absent from it. */
     private static function students(array $courseIds): array
     {
@@ -199,6 +205,7 @@ final class Attendance
         $regs = array_column(App::db()->all('SELECT user_id, status, clicks, last_click FROM zoom_reg WHERE class_id = ?', [$k['id']]), null, 'user_id');
         $guests = App::db()->map('SELECT registrant_id, id FROM zoom_guest WHERE class_id = ?', [$k['id']]);
         $students = self::students([(int)$k['course_id']])[$k['course_id']] ?? [];
+        $lists = Audience::lists([$k]);
         $mine = $others = [];
         $source = 'webhook';
         foreach (self::stays([(int)$k['id']])[$k['id']] ?? [] as $s) {
@@ -212,7 +219,7 @@ final class Attendance
         $rows = [];
         $counts = ['present' => 0, 'late' => 0, 'partial' => 0, 'absent' => 0];
         foreach ($students as $id => $u) {
-            if (!isset($mine[$id]) && $u['since'] > self::span($k)[1]) {
+            if (!isset($mine[$id]) && !self::expected($k, $u, $lists)) {
                 continue;
             }
             $rows[] = $r = $u + self::judge($k, $mine[$id] ?? []) + ['reg' => $regs[$id] ?? null];
@@ -232,6 +239,7 @@ final class Attendance
         }
         $stays = self::stays(array_map('intval', array_column($classes, 'id')));
         $students = self::students(array_values(array_unique(array_map('intval', array_column($classes, 'course_id')))));
+        $lists = Audience::lists($classes);
         $out = [];
         foreach ($classes as $k) {
             $mine = [];
@@ -240,7 +248,7 @@ final class Attendance
             }
             $n = ['present' => 0, 'all' => 0];
             foreach ($students[$k['course_id']] ?? [] as $id => $u) {
-                if (isset($mine[$id]) || $u['since'] <= self::span($k)[1]) {
+                if (isset($mine[$id]) || self::expected($k, $u, $lists)) {
                     $n['all']++;
                     $n['present'] += isset($mine[$id]) && in_array(self::judge($k, $mine[$id])['status'], ['present', 'late'], true) ? 1 : 0;
                 }
@@ -260,6 +268,7 @@ final class Attendance
         $classes = App::db()->all("SELECT * FROM zoom_class WHERE course_id = ? AND status IN ('ended', 'live') ORDER BY starts_at", [$courseId]);
         $stays = self::stays(array_map('intval', array_column($classes, 'id')));
         $students = self::students([$courseId])[$courseId] ?? [];
+        $lists = Audience::lists($classes);
         $out = ['classes' => [], 'marks' => []];
         foreach ($classes as $k) {
             if ($k['status'] === 'ended' && empty($stays[$k['id']])) {
@@ -271,8 +280,8 @@ final class Attendance
                 $s['user_id'] !== null && $mine[$s['user_id']][] = $s;
             }
             foreach ($students as $id => $u) {
-                if (!isset($mine[$id]) && $u['since'] > self::span($k)[1]) {
-                    $out['marks'][$id]["zoom-{$k['id']}"] = 'none'; // joined the course later
+                if (!isset($mine[$id]) && !self::expected($k, $u, $lists)) {
+                    $out['marks'][$id]["zoom-{$k['id']}"] = 'none';
                 }
             }
             foreach ($mine as $id => $list) {
@@ -288,7 +297,8 @@ final class Attendance
         $db = App::db();
         $list = $db->all("SELECT k.*, c.code, COALESCE(r.clicks, 0) AS clicks, EXISTS (SELECT 1 FROM zoom_session x WHERE x.class_id = k.id AND x.source = 'report') AS final
             FROM enrolments e JOIN zoom_class k ON k.course_id = e.course_id JOIN courses c ON c.id = k.course_id LEFT JOIN zoom_reg r ON r.class_id = k.id AND r.user_id = e.user_id
-            WHERE e.user_id = ? AND k.status IN ('ended', 'live') AND (k.starts_at + k.minutes * 60 >= e.created_at OR r.id IS NOT NULL) ORDER BY k.starts_at DESC LIMIT ?", [$userId, $limit]);
+            WHERE e.user_id = ? AND k.status IN ('ended', 'live') AND (k.starts_at + k.minutes * 60 >= e.created_at OR r.id IS NOT NULL)
+            AND (" . Audience::ON_LIST . " OR EXISTS (SELECT 1 FROM zoom_session x WHERE x.class_id = k.id AND x.user_id = e.user_id)) ORDER BY k.starts_at DESC LIMIT ?", [$userId, $limit]);
         $mine = [];
         foreach ($db->all('SELECT class_id, source, joined_at, left_at FROM zoom_session WHERE user_id = ?', [$userId]) as $s) {
             $mine[$s['class_id']][$s['source']][] = $s;
