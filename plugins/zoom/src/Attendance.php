@@ -298,7 +298,7 @@ final class Attendance
         $list = $db->all("SELECT k.*, c.code, COALESCE(r.clicks, 0) AS clicks, EXISTS (SELECT 1 FROM zoom_session x WHERE x.class_id = k.id AND x.source = 'report') AS final
             FROM enrolments e JOIN zoom_class k ON k.course_id = e.course_id JOIN courses c ON c.id = k.course_id LEFT JOIN zoom_reg r ON r.class_id = k.id AND r.user_id = e.user_id
             WHERE e.user_id = ? AND k.status IN ('ended', 'live') AND (k.starts_at + k.minutes * 60 >= e.created_at OR r.id IS NOT NULL)
-            AND (" . Audience::ON_LIST . " OR EXISTS (SELECT 1 FROM zoom_session x WHERE x.class_id = k.id AND x.user_id = e.user_id)) ORDER BY k.starts_at DESC LIMIT ?", [$userId, $limit]);
+            AND (k.audience = '' OR EXISTS (SELECT 1 FROM zoom_invite i WHERE i.class_id = k.id AND i.user_id = e.user_id AND i.late = 0) OR EXISTS (SELECT 1 FROM zoom_session x WHERE x.class_id = k.id AND x.user_id = e.user_id)) ORDER BY k.starts_at DESC LIMIT ?", [$userId, $limit]);
         $mine = [];
         foreach ($db->all('SELECT class_id, source, joined_at, left_at FROM zoom_session WHERE user_id = ?', [$userId]) as $s) {
             $mine[$s['class_id']][$s['source']][] = $s;

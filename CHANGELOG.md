@@ -2,6 +2,7 @@
 
 ## Unreleased
 - New plugin `payments`: an administrator adds the next class date of a course and ticks who paid, on a phone too, with an optional slip.
+- Recordings of a class with a list are only for the students on it. Somebody added after the class can watch, and is not absent.
 - Class form: the payment date is a green box, so it stands out.
 - Zoom classes can be for some students only ("Who can join"). Only they get a link; others see why and do not count as absent. Any plugin
   can offer such a list: `zoom.fields`, `zoom.audience`, `zoom.invited`, `zoom.not_listed` in docs/plugins.md.

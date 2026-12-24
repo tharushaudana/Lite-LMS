@@ -129,17 +129,20 @@ final class Visitors
         $c = Access::course($r->int('id'));
         $staff = Auth::isStaff();
         return View::page('zoom::recordings', ['c' => $c, 'staff' => $staff, 'rows' => App::db()->all('SELECT r.*, k.title, k.id AS class FROM zoom_rec r JOIN zoom_class k ON k.id = r.class_id
-            WHERE k.course_id = ?' . ($staff ? '' : ' AND r.published_at > 0') . ' ORDER BY r.started_at DESC LIMIT 200', [$c['id']])],
+            WHERE k.course_id = ?' . ($staff ? '' : ' AND r.published_at > 0') . ' AND ' . Audience::MINE . ' ORDER BY r.started_at DESC LIMIT 200', [$c['id'], ...Audience::me()])],
             ['title' => t('zoom.recordings'), 'nav' => 'courses']);
     }
 
     public static function watch(Request $r): Response
     {
-        $rec = App::db()->one('SELECT r.*, k.title, k.course_id, k.meeting_id FROM zoom_rec r JOIN zoom_class k ON k.id = r.class_id WHERE r.id = ?', [$r->int('id')]) ?? throw new HttpError(404);
+        $rec = App::db()->one('SELECT r.*, k.title, k.course_id, k.meeting_id, k.audience FROM zoom_rec r JOIN zoom_class k ON k.id = r.class_id WHERE r.id = ?', [$r->int('id')]) ?? throw new HttpError(404);
         $c = Access::course((int)$rec['course_id']);
         $staff = Auth::isStaff();
         if (!$staff && !$rec['published_at']) {
             throw new HttpError(404, t('zoom.rec_not_ready'));
+        }
+        if (!$staff && !Audience::invited(['id' => $rec['class_id']] + $rec, (int)Auth::user()['id'])) {
+            throw new HttpError(403, App::filter('zoom.not_listed', t('zoom.join_not_listed'), $rec));
         }
         $src = Recordings::player($rec);
         if ($src !== '') {

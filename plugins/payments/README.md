@@ -9,7 +9,7 @@ In **Classes > New class** the field **Who can join** then offers:
 - **All students of the course**.
 
 Only ticked students get a personal Zoom link. Ticking somebody later makes their link, taking the tick away cancels it. A
-student who is not ticked sees why they cannot join, and does not count as absent. The choice can be changed on the class page.
+student who is not ticked cannot see the recording of that class; ticking them after the class opens it. A student who is not ticked sees why they cannot join, and does not count as absent. The choice can be changed on the class page.
 
 Turn it on with `'payments' => []` under `plugins` in `config.php`. It needs the `zoom` plugin.
 

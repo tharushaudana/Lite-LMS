@@ -174,6 +174,24 @@ check('spreadsheet stays empty for them', $t['marks'][$cat['id']]["zoom-$id"] ==
 check('student page', count(Attendance::ofStudent($cat['id'])) === 0 && count(Attendance::ofStudent($ben['id'])) === 1);
 $tick($cat, 1);
 check('a tick after the class changes no attendance', count(Attendance::ofStudent($cat['id'])) === 0);
+// ---- recordings: only for the students of that class ---------------------------------------------------------------------
+$rec = static fn(int $class): int => $db->insert('zoom_rec', ['class_id' => $class, 'uuid' => "r$class", 'share_url' => '/zoom/practice/recording', 'seconds' => 60, 'started_at' => time(), 'published_at' => time(), 'created_at' => time(), 'updated_at' => time()]);
+[$r1, $r2] = [$rec($id), $rec($all)];
+$sees = static function (array $u, int $n) use ($c): array {
+    as_user($u);
+    return [call('GET', "/zoom/watch/$n")->status, ...array_map(static fn($p) => str_contains(call('GET', $p)->body, "/zoom/watch/$n\""), ['/', "/courses/{$c['id']}", "/courses/{$c['id']}/recordings"])];
+};
+check('paid: sees the recording everywhere', $sees($ann, $r1) === [200, true, true, true], $sees($ann, $r1));
+check('paid after the class: sees it too', $sees($cat, $r1) === [200, true, true, true], $sees($cat, $r1));
+as_user($admin);
+$tick($cat, 0);
+check('not paid: sees it nowhere', $sees($cat, $r1) === [403, false, false, false], $sees($cat, $r1));
+check('not paid: told why', str_contains(call('GET', "/zoom/watch/$r1")->body, 'payment is not marked'));
+check('class for all: everybody sees it', $sees($cat, $r2) === [200, true, true, true], $sees($cat, $r2));
+check('staff see it', $sees($org, $r1) === [200, true, true, true], $sees($org, $r1));
+as_user($admin);
+check('class page says who sees it', str_contains(call('GET', "/zoom/$id?tab=recordings")->body, 'only for: Paid for'));
+$tick($cat, 1);
 check('student page opens', call('GET', "/students/{$cat['id']}")->status === 200);
 
 // ---- delete ----------------------------------------------------------------------------------------------------------------

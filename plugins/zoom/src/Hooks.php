@@ -25,7 +25,7 @@ final class Hooks
     public static function feed(array $list, array $u, array $courseIds): array
     {
         return [...$list, ...App::db()->all("SELECT 'play' AS icon, r.published_at AS at, k.title, k.course_id, '/zoom/watch/' || r.id AS path FROM zoom_rec r JOIN zoom_class k ON k.id = r.class_id
-            WHERE r.published_at > 0 AND k.course_id IN (" . DB::marks($courseIds) . ') ORDER BY r.published_at DESC LIMIT 5', $courseIds)];
+            WHERE r.published_at > 0 AND k.course_id IN (" . DB::marks($courseIds) . ') AND ' . Audience::MINE . ' ORDER BY r.published_at DESC LIMIT 5', [...$courseIds, ...Audience::me()])];
     }
 
     /** For the spreadsheet and other plugins: who was present in which class. */
@@ -96,7 +96,7 @@ final class Hooks
     public static function courseSide(array $d): string
     {
         $rows = App::db()->all('SELECT r.id, r.seconds, r.started_at, k.title, COUNT(*) OVER () AS n FROM zoom_rec r JOIN zoom_class k ON k.id = r.class_id
-            WHERE k.course_id = ? AND r.published_at > 0 ORDER BY r.started_at DESC LIMIT 3', [$d['course']['id']]);
+            WHERE k.course_id = ? AND r.published_at > 0 AND ' . Audience::MINE . ' ORDER BY r.started_at DESC LIMIT 3', [$d['course']['id'], ...Audience::me()]);
         return $rows || $d['staff'] ? View::render('zoom::side', ['rows' => $rows, 'c' => $d['course'], 'staff' => $d['staff']]) : '';
     }
 

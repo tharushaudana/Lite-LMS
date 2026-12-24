@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace LitePlugin\Zoom;
 
-use Lite\{App, DB, Log, Request};
+use Lite\{App, Auth, DB, Log, Request};
 
 /**
  * Classes for some students only. Another plugin offers the choice (slot "zoom.fields"), turns the form into a key
@@ -13,6 +13,15 @@ final class Audience
 {
     /** SQL: is the student of enrolment "e" on the list of class "k"? */
     public const ON_LIST = "(k.audience = '' OR EXISTS (SELECT 1 FROM zoom_invite i WHERE i.class_id = k.id AND i.user_id = e.user_id))";
+
+    /** SQL: may the signed-in user see the recordings of class "k"? Values: self::me(). */
+    public const MINE = "(? = 1 OR k.audience = '' OR EXISTS (SELECT 1 FROM zoom_invite i WHERE i.class_id = k.id AND i.user_id = ?))";
+
+    /** @return array{0:int,1:int} */
+    public static function me(): array
+    {
+        return [(int)Auth::isStaff(), (int)(Auth::user()['id'] ?? 0)];
+    }
 
     /**
      * The choice in a class form. A choice nobody understands is an error, never "everybody".
@@ -38,7 +47,7 @@ final class Audience
         return $k['audience'] === '' || (bool)App::db()->val('SELECT 1 FROM zoom_invite WHERE class_id = ? AND user_id = ?', [$k['id'], $userId]);
     }
 
-    /** The list behind $audience changed: copy it to the open classes that use it and repair their links. */
+    /** The list behind $audience changed: copy it to the classes that use it and repair the links of the open ones. Ended classes need it for recordings. */
     public static function refresh(string $audience): void
     {
         // Read and copy in one transaction: two changes at the same moment cannot undo each other.
@@ -48,15 +57,15 @@ final class Audience
                 Log::write('WARN', 'zoom: no plugin knows a class list, the old one stays');
                 return;
             }
-            foreach ($db->col("SELECT id FROM zoom_class WHERE audience = ? AND status IN ('scheduled', 'live')", [$audience]) as $id) {
+            foreach ($db->map("SELECT id, status = 'ended' FROM zoom_class WHERE audience = ? AND status <> 'cancelled'", [$audience]) as $id => $ended) {
                 $have = array_map('intval', $db->col('SELECT user_id FROM zoom_invite WHERE class_id = ?', [$id]));
                 foreach ($gone = array_diff($have, $want) as $u) {
                     $db->run('DELETE FROM zoom_invite WHERE class_id = ? AND user_id = ?', [$id, $u]);
                 }
                 foreach ($new = array_diff($want, $have) as $u) {
-                    $db->insert('zoom_invite', ['class_id' => $id, 'user_id' => $u], 'IGNORE');
+                    $db->insert('zoom_invite', ['class_id' => $id, 'user_id' => $u, 'late' => $ended], 'IGNORE');
                 }
-                if ($gone || $new) {
+                if (!$ended && ($gone || $new)) {
                     Links::later((int)$id);
                 }
             }
@@ -71,12 +80,12 @@ final class Audience
         }
     }
 
-    /** Lists of those $classes that have one. @return array<int,array<int,true>> class id => user id => true */
+    /** Who was expected in the class, for those $classes that have a list. @return array<int,array<int,true>> class id => user id => true */
     public static function lists(array $classes): array
     {
         $ids = array_column(array_filter($classes, static fn($k) => $k['audience'] !== ''), 'id');
         $out = array_fill_keys($ids, []);
-        foreach ($ids ? App::db()->all('SELECT class_id, user_id FROM zoom_invite WHERE class_id IN (' . DB::marks($ids) . ')', $ids) : [] as $i) {
+        foreach ($ids ? App::db()->all('SELECT class_id, user_id FROM zoom_invite WHERE class_id IN (' . DB::marks($ids) . ') AND late = 0', $ids) : [] as $i) {
             $out[$i['class_id']][$i['user_id']] = true;
         }
         return $out;
