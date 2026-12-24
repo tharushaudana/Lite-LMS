@@ -2,6 +2,7 @@
 
 ## Unreleased
 - New plugin `payments`: an administrator adds the next class date of a course and ticks who paid, on a phone too, with an optional slip.
+- Class form: the payment date is a green box, so it stands out.
 - Zoom classes can be for some students only ("Who can join"). Only they get a link; others see why and do not count as absent. Any plugin
   can offer such a list: `zoom.fields`, `zoom.audience`, `zoom.invited`, `zoom.not_listed` in docs/plugins.md.
 - More room between lines of text: one spacing scale (`--s1` to `--s6`) for the core and the plugins, taller lines, larger list and

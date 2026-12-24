@@ -9,6 +9,8 @@
 [aria-pressed=true] .pay-box{background:var(--good);border-color:var(--good);color:var(--bg)}[aria-pressed=true] .pay-box .icon{visibility:visible}
 .pay-slip{min-height:2.75rem;position:relative}.pay-slip:focus-within{outline:3px solid var(--accent-text);outline-offset:2px}.pay-slip input{position:absolute;width:1px;height:1px;padding:0;border:0}.has-slip{color:var(--good);border-color:currentColor}
 .pay-warn{color:var(--warn)}.pay-row[data-busy]{opacity:.55;pointer-events:none}.pay .note{margin-bottom:.75rem}
+/* Class form: the payment date decides who gets a link, so it stands out */
+.pay-for{background:var(--good-soft);border-left:4px solid var(--good);border-radius:var(--r-s);padding:1rem 1.15rem}.pay-for label,.pay-for label .muted{color:var(--good)}.pay-for .hint{color:var(--ink)}.pay-for select{border-color:var(--good)}
 .pay-end{margin-top:var(--s6)}.pay-pic{display:block}.pay-img{max-height:75dvh;width:auto;border-radius:var(--r)}
 @media(max-width:46rem){.pay-bar{top:3.25rem;grid-template-columns:1fr 8.5rem;padding:.6rem 0}.pay-bar input{grid-row:2;grid-column:1/-1}.pay-tick{gap:.7rem}
   /* The empty circle says it already; the word stays for screen readers, and long names get the room */
