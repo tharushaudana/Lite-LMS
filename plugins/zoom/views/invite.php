@@ -2,10 +2,11 @@
 $C = \LitePlugin\Zoom\Classes::class;
 $allowed = array_filter($links, static fn($u) => $u['access'] === 'active' && $u['listed']);
 $ready = count(array_filter($allowed, static fn($u) => $u['status'] === 'active'));
+$waiting = count($cohosts) < count($wanted);
 @endphp
 <section class="stack-s"><h2>@t('zoom.for_students')</h2><p class="muted">@t('zoom.for_students_help')</p>
 @include('zoom::message', ['id' => 'msg', 'text' => $C::studentMessage($k)])</section>
-<div class="zoom-more">
+<div class="zoom-more" id="links"@if(($waiting || $ready < count($allowed)) && !$k['links_error']) data-refresh="3"@endif>
 <details><summary>@t('zoom.links_ready', ['n' => $ready, 'of' => count($allowed)])@if($k['links_error']) <span class="tag tag-bad">@t('zoom.links_problem')</span>@endif</summary><div class="stack">
 @if($k['links_error'])<p class="note note-bad">{{ $k['links_error'] }}</p>@endif
 <p class="muted">@t('zoom.links_help')@if($k['audience'] !== '') @t('zoom.links_listed', ['list' => $k['audience_label']])@endif</p>
@@ -24,5 +25,5 @@ $ready = count(array_filter($allowed, static fn($u) => $u['status'] === 'active'
 <details><summary>@t('zoom.cohosts')<span class="muted">, {{ count($cohosts) }}</span></summary><div class="stack">
 <p class="muted">@t('zoom.cohosts_help')</p>
 @foreach($cohosts as $i => $h)<section class="stack-s"><h3>{{ $h['name'] }}</h3>@include('zoom::message', ['id' => 'cohost' . $i, 'text' => $C::cohostMessage($k, $h)])</section>@endforeach
-@if(!$wanted)<p>@t('zoom.cohosts_none')</p>@elseif(count($cohosts) < count($wanted))<p>@t('zoom.cohosts_waiting')</p>@endif</div></details>
+@if(!$wanted)<p>@t('zoom.cohosts_none')</p>@elseif($waiting && $k['links_error'])<p class="note note-bad">{{ $k['links_error'] }}</p>@elseif($waiting)<p>@t('zoom.cohosts_waiting')</p>@endif</div></details>
 </div>

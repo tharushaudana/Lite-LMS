@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- Class page: "Mark as ended" is at the top beside "Start in Zoom" once the class time has come, not hidden under Change.
+- Zoom: links for students and co-hosts are made right after a class is created, and the class page shows them by itself when they are ready.
+  When Zoom refuses, the co-host part says why. `data-refresh` keeps opened parts open and stops when the work is done.
+- Students list: "Add course" beside the courses of each student. The dialog shows what the student has and takes several new courses at once
+  (`data-many`, `data-have` for confirm dialogs).
 - New plugin `payments`: an administrator adds the next class date of a course and ticks who paid, on a phone too, with an optional slip.
 - Recordings of a class with a list are only for the students on it. Somebody added after the class can watch, and is not absent.
 - Class form: the payment date is a green box, so it stands out.

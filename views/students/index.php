@@ -17,12 +17,16 @@
 @foreach($rows as $s)@php
 $mine = array_intersect_key($access[$s['id']] ?? [], $courses);
 $pick = static fn(string $st): array => array_intersect_key($courses, array_filter($mine, static fn($x, $id) => $x === $st && (!$f['course'] || $id === $f['course']), ARRAY_FILTER_USE_BOTH));
-$can = array_filter(['revoke' => $pick('active'), 'restore' => $pick('revoked'), 'give' => $mine ? [] : $courses]);
+$can = array_filter(['revoke' => $pick('active'), 'restore' => $pick('revoked')]);
+$new = array_map(static fn($id) => $courses[$id] . ': ' . $titles[$id], array_combine($ids = array_keys(array_diff_key($courses, $mine)), $ids));
+$have = array_map(static fn($id, $st) => [$courses[$id], $st === 'active' ? '' : t('students.revoked')], array_keys($mine), $mine);
 @endphp
 <tr><td class="tick"><input type="checkbox" name="ids[]" form="bulk-form" value="{{ $s['id'] }}" aria-label="@t('students.pick') {{ $s['name'] }}"></td>
 <td class="lead"><div><a href="{{ url('/students/' . $s['id']) }}"><b>{{ $s['name'] }}</b></a><br><span class="muted small num">{{ $s['student_id'] }}</span>@if($s['status'] !== 'active') <span class="tag tag-bad">@t('students.blocked')</span>@endif</div></td>
 <td class="num">@if($s['phone'])<a href="{{ \Lite\WhatsApp::link($s['phone'], '') }}" target="_blank" rel="noopener">{{ \Lite\Phone::local($s['phone']) }}</a>@else{{ $s['username'] }}@endif</td>
-<td><span class="row">@foreach($access[$s['id']] ?? [] as $cid => $st)<span class="tag {{ $st === 'active' ? 'tag-good' : 'tag-warn' }}">{{ $courses[$cid] ?? '' }}{{ $st === 'active' ? '' : ', ' . t('students.revoked') }}</span>@endforeach</span></td>
+<td><div class="row">@foreach($mine as $cid => $st)<span class="tag {{ $st === 'active' ? 'tag-good' : 'tag-warn' }}">{{ $courses[$cid] }}{{ $st === 'active' ? '' : ', ' . t('students.revoked') }}</span>@endforeach
+@if(!$mine)<span class="small muted">@t('students.has_none')</span>@endif
+@if($new)<button class="btn btn-quiet btn-s" form="row-form" formaction="{{ url('/students/' . $s['id']) }}" name="do" value="give" data-title="@t('students.title_give')" data-confirm="@t('students.row_give', ['name' => $s['name']])" data-have="{{ json_encode($have) }}" data-have-label="@t($have ? 'students.has_now' : 'students.has_none')" data-pick="{{ json_encode($new, JSON_FORCE_OBJECT) }}" data-many="1" data-yes="@t('students.add_course')">@icon('plus')@t('students.add_course')</button>@endif</div></td>
 <td data-label="@t('students.last_seen')" class="small muted">{{ $s['last_login_at'] ? when(max($s['last_seen_at'], $s['last_login_at']), 'short') : t('students.never') }}</td>
 <td class="end"><div class="row acts">@foreach($can as $do => $in)<button class="btn btn-quiet btn-s" form="row-form" formaction="{{ url('/students/' . $s['id']) }}" name="do" value="{{ $do }}" data-title="@t("students.title_$do")" data-confirm="@t("students.row_$do", ['name' => $s['name']])" data-pick="{{ json_encode($in, JSON_FORCE_OBJECT) }}" data-note="@t('students.note')" data-yes="@t("students.$do")">@t("students.$do")</button>@endforeach
 <button class="btn btn-quiet btn-s btn-icon" form="row-form" formaction="{{ url('/students/' . $s['id']) }}" name="do" value="password" title="@t('students.new_password')" data-title="@t('students.new_password')" data-confirm="@t('students.row_password', ['name' => $s['name']])" data-yes="@t('students.new_password')">@icon('lock')<span>@t('students.new_password')</span></button>

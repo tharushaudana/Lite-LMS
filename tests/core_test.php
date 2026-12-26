@@ -136,6 +136,13 @@ check('row buttons', str_contains($list->body, "formaction=\"/lms/students/{$n3[
 $back = ['back' => 'list', 'query' => '?seen=never'];
 $r = call('POST', "/students/{$n3['id']}", ['do' => 'give', 'course' => (string)$c1['id']] + $back);
 check('row action returns to the same list', $r->headers['Location'] === '/lms/students?seen=never' && Access::canOpen(Users::find($n3["id"]), (int)$c1["id"]));
+$c9 = (int)course('MANY-1')['id'];
+check('row offers only courses the student does not have', (bool)preg_match("#/students/{$n3['id']}\" name=\"do\" value=\"give\"[^>]*data-pick=\"([^\"]*)#", call('GET', '/students')->body, $x)
+    && isset(json_decode(html_entity_decode($x[1]), true)[$c9]) && !isset(json_decode(html_entity_decode($x[1]), true)[$c1['id']]), $x[1] ?? '');
+call('POST', "/students/{$n3['id']}", ['do' => 'give', 'courses' => [(string)$c9, (string)$c1['id']]] + $back);
+check('several courses at once', Access::canOpen(Users::find($n3['id']), (int)$c9) && Access::canOpen(Users::find($n3['id']), (int)$c1['id']));
+check('unknown course', call('POST', "/students/{$n3['id']}", ['do' => 'give', 'courses' => ['99999']] + $back)->status === 404);
+App::db()->run('DELETE FROM courses WHERE id = ?', [$c9]);
 check('no course chosen: nothing changes', call('POST', "/students/{$n3['id']}", ['do' => 'revoke'] + $back)->headers['Location'] === "/lms/students/{$n3['id']}" && Access::canOpen(Users::find($n3["id"]), (int)$c1["id"]));
 check('list address stays on this site', call('POST', "/students/{$n3['id']}", ['do' => 'delete', 'confirm_word' => 'DELETE', 'back' => 'list', 'query' => '//evil.example'])->headers['Location'] === '/lms/students' && Users::find($n3['id']) === null);
 $body = call('GET', '/students?q=x')->body;

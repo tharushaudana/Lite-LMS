@@ -109,6 +109,7 @@ main{flex:1;width:100%;max-width:var(--w);margin:0 auto;padding:2.5rem 1rem 5rem
 .btn-live{background:var(--live);color:#fff}:root[data-mode=dark] .btn-live{color:#1b0410}
 .btn-wa{background:var(--wa);color:#fff}
 /* Buttons at the end of a table row: one line; .btn-icon keeps its words for screen readers */
+.btn:disabled{opacity:.5;cursor:default}
 .acts .btn-danger{border-color:var(--line)}
 .acts .btn{white-space:nowrap}
 @media(min-width:46.01rem){.acts{flex-wrap:nowrap;justify-content:flex-end;gap:.5rem}.btn-icon{padding:0;width:2.25rem}.btn-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

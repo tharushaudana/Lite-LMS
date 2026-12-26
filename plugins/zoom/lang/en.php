@@ -28,7 +28,7 @@ return [
     'cohosts' => 'Co-hosts', 'cohosts_help' => 'Each co-host has a private link. Send it to that person only. In the meeting, open Participants, choose the person, then "Make co-host".',
     'cohosts_none' => 'No co-hosts yet. An administrator adds them in System, Settings.', 'cohosts_waiting' => 'Co-host links are being made.',
 
-    'change_news' => 'The announcement changes too. A new time is also announced.', 'end' => 'Mark as ended', 'end_hint' => 'Students can no longer join from here.', 'ask_end' => 'Mark this class as ended? Students can no longer join from here.', 'ended_done' => 'Class marked as ended.',
+    'change_news' => 'The announcement changes too. A new time is also announced.', 'end' => 'Mark as ended', 'ask_end' => 'Students can no longer join from here, and the class moves to the past classes. If the meeting is still running, end it in Zoom too.', 'ended_done' => 'Class marked as ended.',
     'cancel' => 'Cancel class', 'cancel_news' => 'Tell students in the course announcements', 'ask_cancel' => 'Cancel "{title}"? The Zoom meeting is deleted and all links stop working.', 'cancelled_done' => 'Class cancelled.',
 
     'att_title' => 'Attendance', 'result' => 'Result', 'joined' => 'Joined', 'left' => 'Left', 'time_in' => 'In class', 'in_class' => 'In class now', 'stays' => '{n} visits',

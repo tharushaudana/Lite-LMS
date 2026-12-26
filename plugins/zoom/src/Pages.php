@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace LitePlugin\Zoom;
 
-use Lite\{App, HttpError, Request, Response, View};
+use Lite\{App, HttpError, Jobs, Request, Response, View};
 
 /** Pages for organisers. */
 final class Pages
@@ -89,6 +89,7 @@ final class Pages
         } catch (ZoomError $e) {
             return self::form($r, $keep, t('zoom.failed', ['error' => $e->getMessage()]));
         }
+        App::after(static fn() => Jobs::work(20.0)); // make the links now, do not wait for cron
         return Response::redirect("/zoom/{$k['id']}", t('zoom.created'));
     }
 

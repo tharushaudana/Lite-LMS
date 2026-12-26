@@ -14,15 +14,18 @@ on("click", "[data-copy],[data-copy-text]", async (b) => {
 
 // Confirm dialogs: data-confirm="Question" on a form or on its button. Optional: data-title, data-yes, data-note="Reason label",
 // data-word="DELETE" (must be typed) and data-pick='{"3":"MATH-10"}' (which course; asked only when there are several).
+// data-many: tick any number of the picks, sent as courses[]. data-have='[["MATH-10","Revoked"]]' with data-have-label: what is there already.
 const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 const ask = (o) => new Promise((done) => {
   const f = make("form", { method: "dialog", className: "stack" }), picks = Object.entries(JSON.parse(o.pick || "{}"));
   const d = make("dialog", {}, f), h = make("h2", { id: "ask-title", textContent: o.title || o.yes });
   d.setAttribute("aria-labelledby", h.id);
   f.append(make("div", { className: "stack-s" }, h, make("p", { textContent: o.confirm })));
-  if (picks.length === 1) f.append(make("p", {}, make("span", { className: "tag", textContent: picks[0][1] })));
-  if (picks.length > 1) f.append(make("div", { className: "picks" }, ...picks.map(([value, name]) =>
-    make("label", { className: "check" }, make("input", { type: "radio", name: "course", value, required: true }), make("span", { textContent: name })))));
+  if (o.haveLabel) f.append(make("div", { className: "row" }, make("span", { className: "small muted", textContent: o.haveLabel }), ...JSON.parse(o.have || "[]").map(([name, state]) =>
+    make("span", { className: "tag " + (state ? "tag-warn" : "tag-good"), textContent: state ? `${name}, ${state}` : name }))));
+  if (picks.length === 1 && !o.many) f.append(make("p", {}, make("span", { className: "tag", textContent: picks[0][1] })));
+  if (picks.length > 1 || o.many) f.append(make("div", { className: "picks" }, ...picks.map(([value, name]) =>
+    make("label", { className: "check" }, make("input", o.many ? { type: "checkbox", value, checked: picks.length === 1 } : { type: "radio", name: "course", value, required: true }), make("span", { textContent: name })))));
   let input;
   if (o.word || o.note) {
     input = make("input", { autocomplete: "off", maxLength: 200 });
@@ -32,14 +35,16 @@ const ask = (o) => new Promise((done) => {
   const no = make("button", { type: "button", className: "btn btn-quiet", textContent: document.body.dataset.cancel, onclick: () => d.close("no") });
   const yes = make("button", { className: "btn" + (o.word ? " btn-danger" : ""), value: "yes", textContent: o.yes || "OK" });
   f.append(make("div", { className: "row ask-end" }, no, yes));
+  if (o.many) (f.onchange = () => { yes.disabled = !f.querySelector(":checked"); })();
   d.onmousedown = (e) => { if (e.target === d) d.close("no"); };
   d.onclose = () => {
     const add = {};
-    if (picks.length) add.course = picks.length > 1 ? f.querySelector(":checked")?.value : picks[0][0];
+    if (o.many) add["courses[]"] = [...f.querySelectorAll(":checked")].map((x) => x.value);
+    else if (picks.length) add.course = picks.length > 1 ? f.querySelector(":checked")?.value : picks[0][0];
     if (input) add[o.word ? "confirm_word" : "note"] = input.value.trim();
     d.remove(); done(d.returnValue === "yes" && add);
   };
-  document.body.append(d); d.showModal(); (f.querySelector("[type=radio]") || input || yes).focus();
+  document.body.append(d); d.showModal(); (f.querySelector("[type=radio],[type=checkbox]") || input || yes).focus();
 });
 document.addEventListener("submit", async (e) => {
   const form = e.target, by = e.submitter, o = { ...form.dataset, ...by?.dataset };
@@ -47,7 +52,7 @@ document.addEventListener("submit", async (e) => {
     e.preventDefault();
     const add = await ask(o);
     if (!add) return;
-    const extra = Object.entries(add).map(([name, value]) => make("input", { type: "hidden", name, value }));
+    const extra = Object.entries(add).flatMap(([name, v]) => [v].flat().map((value) => make("input", { type: "hidden", name, value })));
     form.append(...extra); form.dataset.sure = 1; form.requestSubmit(by);
     delete form.dataset.sure; extra.forEach((x) => x.remove());
     return;
@@ -79,11 +84,17 @@ const tick = () => document.querySelectorAll("[data-until],[data-reload]").forEa
 if (document.querySelector("[data-until],[data-reload]")) { tick(); setInterval(tick, 15000); }
 
 // Live parts: <section id="x" data-refresh="30"> is fetched again from the same page every 30 s while visible.
+// Opened <details> stay open. It stops when the new copy has no data-refresh any more (the work is done).
 document.querySelectorAll("[data-refresh][id]").forEach((el) => {
   const again = async () => {
-    if (!document.hidden) try {
+    if (!document.hidden && !document.querySelector("dialog[open]")) try {
       const r = await fetch(location.href, { headers: { "X-Refresh": el.id } });
-      if (r.ok && !r.redirected) { const n = new DOMParser().parseFromString(await r.text(), "text/html").getElementById(el.id); if (n) el.replaceChildren(...n.childNodes); }
+      if (r.ok && !r.redirected) { const n = new DOMParser().parseFromString(await r.text(), "text/html").getElementById(el.id); if (n) {
+        const was = [...el.querySelectorAll("details")].map((d) => d.open);
+        n.querySelectorAll("details").forEach((d, i) => { d.open = was[i] ?? d.open; });
+        el.replaceChildren(...n.childNodes);
+        if (!n.dataset.refresh) return;
+      } }
     } catch { /* offline: try again next time */ }
     setTimeout(again, el.dataset.refresh * 1000);
   };

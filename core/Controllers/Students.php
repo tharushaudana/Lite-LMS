@@ -52,8 +52,9 @@ final class Students
         foreach ($db->all('SELECT user_id, course_id, status FROM enrolments WHERE user_id IN (' . \Lite\DB::marks($ids) . ')', $ids) as $e) {
             $access[$e['user_id']][$e['course_id']] = $e['status'];
         }
+        $courses = $db->all('SELECT id, code, title FROM courses ORDER BY position, id');
         return View::page('students/index', ['rows' => $rows, 'access' => $access, 'total' => $total, 'page' => $page, 'pages' => (int)ceil($total / self::PER_PAGE),
-            'courses' => self::courses(), 'f' => ['q' => $r->str('q', 80), 'course' => $r->int('course'), 'status' => $r->str('status'), 'seen' => $r->str('seen')]],
+            'courses' => array_column($courses, 'code', 'id'), 'titles' => array_column($courses, 'title', 'id'), 'f' => ['q' => $r->str('q', 80), 'course' => $r->int('course'), 'status' => $r->str('status'), 'seen' => $r->str('seen')]],
             ['title' => t('nav.students'), 'nav' => 'students']);
     }
 
@@ -152,6 +153,13 @@ final class Students
             case 'revoke':
             case 'restore':
             case 'give':
+                if ($r->str('do') === 'give' && ($ids = array_map('intval', $r->list('courses')))) { // several at once, from the list
+                    $add = App::db()->all('SELECT id, code, title FROM courses WHERE id IN (' . \Lite\DB::marks($ids) . ') ORDER BY position, id', $ids) ?: throw new HttpError(404);
+                    foreach ($add as $c) {
+                        Access::set($s, $c, 'active', $note);
+                    }
+                    return Response::redirect($back, t('students.done_active', ['name' => $s['name'], 'course' => implode(', ', array_column($add, 'code'))]));
+                }
                 if (!$r->int('course')) { // the list asks for the course in its dialog; without JavaScript, choose it on the student's page
                     return Response::redirect("/students/{$s['id']}");
                 }
