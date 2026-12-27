@@ -65,7 +65,7 @@ function call(string $method, string $path, array $data = [], array $x = []): Re
     fresh();
     [$p, $q] = explode('?', $path, 2) + [1 => ''];
     parse_str($q, $query);
-    $server = ['REMOTE_ADDR' => $x['ip'] ?? '203.0.113.5', 'HTTP_USER_AGENT' => 'test'] + ($x['server'] ?? []);
+    $server = ($x['server'] ?? []) + ['REMOTE_ADDR' => $x['ip'] ?? '203.0.113.5', 'HTTP_USER_AGENT' => 'test'];
     if ($method === 'POST' && empty($x['raw'])) {
         $data['_csrf'] = Lite\Csrf::token();
         $server += ['HTTP_SEC_FETCH_SITE' => 'same-origin', 'HTTP_ORIGIN' => 'https://learn.example.com'];

@@ -144,13 +144,14 @@ final class Visitors
         if (!$staff && !Audience::invited(['id' => $rec['class_id']] + $rec, (int)Auth::user()['id'])) {
             throw new HttpError(403, App::filter('zoom.not_listed', t('zoom.join_not_listed'), $rec));
         }
-        $src = Recordings::player($rec);
+        $agent = (string)($r->server['HTTP_USER_AGENT'] ?? '');
+        $src = Recordings::player($rec, $agent);
         if ($src !== '') {
             Zoom::allow('frame-src');
         }
         if (!$staff && $r->method === 'GET' && !Courses::isPrefetch($r)) {
             App::after(static fn() => App::db()->run('UPDATE zoom_rec SET views = views + 1 WHERE id = ?', [$rec['id']]));
         }
-        return View::page('zoom::watch', ['c' => $c, 'rec' => $rec, 'src' => $src, 'staff' => $staff, 'phone' => Recordings::phonePlayer((string)($r->server['HTTP_USER_AGENT'] ?? ''))], ['title' => $rec['title'], 'nav' => 'courses'])->header('Cache-Control', 'no-store');
+        return View::page('zoom::watch', ['c' => $c, 'rec' => $rec, 'src' => $src, 'staff' => $staff, 'phone' => Recordings::phonePlayer($agent), 'alone' => Recordings::startsAlone($agent)], ['title' => $rec['title'], 'nav' => 'courses'])->header('Cache-Control', 'no-store');
     }
 }

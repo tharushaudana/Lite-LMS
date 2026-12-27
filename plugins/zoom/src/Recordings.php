@@ -56,12 +56,22 @@ final class Recordings
     }
 
     /** Address for the player frame, '' when nothing can be played (practice mode). Config "practice_player" => true still plays real, imported recordings. */
-    public static function player(array $rec): string
+    public static function player(array $rec, string $agent = ''): string
     {
         if (!Zoom::isZoomUrl($rec['share_url']) || (!Zoom::live() && !App::cfg('plugins.zoom.practice_player', false))) {
             return '';
         }
-        return $rec['share_url'] . ($rec['passcode'] !== '' ? (str_contains($rec['share_url'], '?') ? '&' : '?') . 'pwd=' . rawurlencode($rec['passcode']) : '');
+        return $rec['share_url'] . ($rec['passcode'] !== '' ? (str_contains($rec['share_url'], '?') ? '&' : '?') . 'pwd=' . rawurlencode($rec['passcode']) : '')
+            . (self::startsAlone($agent) ? (str_contains($rec['share_url'], '?') || $rec['passcode'] !== '' ? '&' : '?') . 'autoplay=1' : '');
+    }
+
+    /**
+     * Zoom's phone player starts by itself with autoplay=1, but never on Apple phones: there the page says where to tap.
+     * When the browser blocks it (page opened from another app), Zoom shows its play button.
+     */
+    public static function startsAlone(string $agent): bool
+    {
+        return self::phonePlayer($agent) && preg_match('/iPhone|iPod|iPad/i', $agent) !== 1;
     }
 
     /**

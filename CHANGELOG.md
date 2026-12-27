@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Recordings on phones start by themselves (Android). On iPhones, where Zoom does not allow that, the black picture says where to tap.
 - Class page: "Mark as ended" is at the top beside "Start in Zoom" once the class time has come, not hidden under Change.
 - Zoom: links for students and co-hosts are made right after a class is created, and the class page shows them by itself when they are ready.
   When Zoom refuses, the co-host part says why. `data-refresh` keeps opened parts open and stops when the work is done.
