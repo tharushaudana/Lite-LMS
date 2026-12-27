@@ -101,6 +101,14 @@ document.querySelectorAll("[data-refresh][id]").forEach((el) => {
   setTimeout(again, el.dataset.refresh * 1000);
 });
 
+// [data-cover]: a loading sign over the frame beside it. A frame of another site only tells when its page is there, not when its video
+// plays, so the sign stays a little longer: more on a slow connection. Without JavaScript there is no sign.
+document.querySelectorAll("[data-cover]").forEach((el) => {
+  const end = () => el.remove();
+  el.hidden = false; setTimeout(end, 30000);
+  el.parentElement.querySelector("iframe").addEventListener("load", () => setTimeout(end, Math.min(8000, Math.max(2500, performance.now() * 0.6))), { once: true });
+});
+
 // A link to one announcement opens its text.
 document.getElementById(location.hash.slice(1))?.querySelector("details")?.setAttribute("open", "");
 

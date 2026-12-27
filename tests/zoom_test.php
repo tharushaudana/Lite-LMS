@@ -364,6 +364,7 @@ $android = $phone('Mozilla/5.0 (Linux; Android 14; SM-A155F) Chrome/140.0.0.0 Mo
 $apple = $phone('Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) Mobile/15E148');
 check('recordings start by themselves on phones', str_contains($android, '?pwd=p%261&amp;autoplay=1"') && !str_contains($android, 'zoom-tap'));
 check('Apple phones say where to tap', !str_contains($apple, 'autoplay=1') && str_contains($apple, 'zoom-tap'));
+check('phones show a loading sign', str_contains($android, 'data-cover hidden') && str_contains($apple, 'data-cover hidden') && !str_contains($r->body, 'data-cover'));
 check('computers stay as they were', !str_contains($r->body, 'autoplay=1') && !str_contains($r->body, 'zoom-tap'));
 $plug([]);
 

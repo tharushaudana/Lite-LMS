@@ -11,5 +11,8 @@
 /* Phones: the box shows exactly the video. The frame is taller, so Zoom's title and chat stay below the edge and the video keeps 16:9 */
 .zoom-player.is-phone{aspect-ratio:16/9;height:auto;max-width:calc(80dvh*16/9);margin-inline:auto}.zoom-player.is-phone iframe{top:0;height:300%}
 /* Apple phones show a black picture until it is touched. Taps go through the words to Zoom; they leave after 20 s, because we cannot see when the video plays */
-.zoom-tap{position:absolute;inset:.6rem auto auto 50%;translate:-50%;width:max-content;max-width:92%;padding:.35rem .9rem;border-radius:var(--r);background:#fff;color:#111;line-height:1.5;text-align:center;pointer-events:none;animation:zoom-tap 0s 20s forwards}@keyframes zoom-tap{to{visibility:hidden}}
+.zoom-tap{position:absolute;inset:.6rem auto auto 50%;translate:-50%;width:max-content;max-width:92%;padding:.35rem .9rem;border-radius:var(--r);background:#fff;color:#111;line-height:1.5;text-align:center;pointer-events:none;animation:zoom-tap 0s 20s forwards!important}@keyframes zoom-tap{to{visibility:hidden}}
+/* Over Zoom's black picture while it loads ([data-cover] in app.js takes it away) */
+.zoom-load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:var(--s3);padding:1rem;background:#0f1419;color:#fff;text-align:center;line-height:1.5}.zoom-load[hidden],.zoom-load:not([hidden])~.zoom-tap{display:none}
+.zoom-load i{width:2.6rem;height:2.6rem;border:4px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:zoom-turn 1s linear infinite}@keyframes zoom-turn{to{rotate:1turn}}
 @media(max-width:46rem){.zoom-row{flex-wrap:wrap}.zoom-row>.item{flex:1 0 100%}.zoom-row>.row{flex:1 1 100%;padding:0 .5rem 1.1rem}.zoom-player:not(.is-phone){aspect-ratio:auto;height:78dvh}.zoom-player.is-phone{margin-inline:-1rem;border-radius:0}}
